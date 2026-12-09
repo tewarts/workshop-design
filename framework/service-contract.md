@@ -11,8 +11,9 @@ accepted by the WIS service only.
 ## Basics
 
 - The service runs on the same machine, at `http://127.0.0.1:<port>/`. WIS uses port **8730**.
-- Only `GET`. Paths ending in `.html` return a page in the Workshop manual look (design kit in
-  this repo). Every other path returns JSON (UTF-8).
+- Only `GET`, except `POST /mcp` for AI assistants (`agent-interface.md`). Paths ending in `.html`
+  return a page in the Workshop manual look (design kit in this repo); `.txt` returns the page as
+  plain text. Every other path returns JSON (UTF-8). `GET /openapi.json` describes all of this.
 - Errors: JSON `{"error": "..."}` with status 404 (not found), 405 (not GET) or 500.
 - Identifiers are strings chosen by the source. Clients must not take them apart, except where
   this document says how.
@@ -39,11 +40,14 @@ accepted by the WIS service only.
 | `GET /kinds` | `[{id: "ar", name, documents}]` |
 | `GET /documents?vehicle=&section=&kind=` | `[{id, title, kind, section}]`. All filters optional. Without `vehicle`, only documents listed for the store's vehicle; add `linked=1` to include documents its pages link to |
 | `GET /documents/{id}` | `{id, title, kind, kind_name, section, hazard_level, version, applies_to: [vehicle ids], has_text, pictures: [{id, class, url}], links: [document ids], page}` |
-| `GET /documents/{id}.html` | the page; `?all=1` shows it without filtering to the vehicle |
+| `GET /documents/{id}.html` | the page; `?all=1` shows it without filtering to the vehicle. Anchors `#step-N`, `#remove-N`, `#install-N`, `#figN` open it at a step or figure |
+| `GET /documents/{id}.txt` | the page as structured text for agents, wording unchanged, starting `Page: <url>` (`text/markdown`) |
 | `GET /pictures/{id}` | the picture file (PNG, JPEG, SVG); an extension after the id is ignored |
 | `GET /search?q=` | `[{id, title, kind, snippet}]`, at most 100, title matches first; every word must appear |
 | `GET /search.html?q=` | the search page |
 | `GET /sections/{id}.html`, `GET /` | contents pages |
+| `GET /openapi.json` | OpenAPI 3.1 description of these requests |
+| `POST /mcp` | the agent interface (Model Context Protocol); see `agent-interface.md` |
 
 *WIS aliases:* `model=` for `vehicle=`, `group=` for `section=`, `info=` for `kind=`; `info=` also
 takes WIS's numeric info type code.

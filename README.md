@@ -36,6 +36,7 @@ WIS page CSS) stay in each tool, but take every colour, font and size from the g
 | Path | What it is |
 |---|---|
 | `framework/service-contract.md` | The calling contract v1: every request and answer, with WIS's own terms as aliases. |
+| `framework/agent-interface.md` | How AI assistants call any source: the MCP tools, page anchors, the text format, and how to connect an assistant. |
 | `framework/new-source-guide.md` | How to build a service for another maker or source: the parts, the rules, the steps. |
 
 ## Including it in a tool

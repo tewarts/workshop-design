@@ -45,7 +45,9 @@ service run anywhere (Windows, Linux, macOS) with none of the maker's software p
    Check it against the source's own viewer page by page.
 5. **Reuse the service.** If the store tables are the same, the WIS service code serves the new
    store with only names and the page renderer swapped. Keep the contract identical.
-6. **Check.** Every page loads; counts match the source's own viewer for a few sections; ten
+6. **Offer the agent interface.** Keep the seven MCP tools, the page anchors and the text format in
+   `agent-interface.md`. Reusing the WIS service's `mcp.rs` and `text.rs` gives you all three.
+7. **Check.** Every page loads and reads as text with no HTML left; counts match the source's own viewer for a few sections; ten
    pages compared side by side, with screenshots in the project's reports.
 
 ## The look
