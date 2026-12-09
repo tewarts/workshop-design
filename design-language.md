@@ -21,7 +21,7 @@ Colour is used only when it means something.
 | `grey` | #56606A | Units, captions, secondary text (4.5:1 on paper) |
 | `hairline` / `hairline-light` | #C9CFD4 / #D5DADE | Thin section and row lines, outlines |
 | `row-note` | #E6E9EB | Neutral tint for a row or banner that needs a look. Never red. |
-| `red` | #B0102B | **Only danger.** In SD2: actions that change the car, and faults. In WIS: danger notices. Never decoration. |
+| `red` | #B0102B | **Only danger.** In SD2: actions that change the car, and current or stored faults. In WIS: danger notices. Never decoration. |
 
 Any colour that carries meaning is always paired with a second cue (a word, a symbol, a solid versus dashed line),
 so it still works for colour-blind users and on a black-and-white printout.
@@ -66,7 +66,8 @@ so it still works for colour-blind users and on a black-and-white printout.
 ## SD2 diagnostic app (tool-specific)
 These are the SD2 v1 rules (`docs/design-language-v1.md`) with the same meaning. The shared sections above hold the
 colours, type and general layout; the points below are the ones only SD2 has.
-- **Header:** the "Read only" badge and the "Actions that change the car" button are on every screen.
+- **Header:** the "Read only" badge and the "Actions that change the car" button sit at the right of the header, on every
+  screen.
 - **Status strip:** which banks are connected (address and line), whether this is live or a replay, and the session
   time. Bank addresses: left bank = address 14, right bank = address 11.
 - **Banks:** colours `left-bank` #C2560F (burnt orange, solid line) and `right-bank` #1F5FA8 (deep blue, dashed line).
@@ -75,8 +76,8 @@ colours, type and general layout; the points below are the ones only SD2 has.
 - **Rule 1: confirmed or unconfirmed on every value**, with a legend on the screen. The same mark is used for faults and
   actions whose meaning is unconfirmed.
 - **Rule 2: read only by default.** The "Read only" badge is always visible. Anything that changes the car (clearing
-  faults, actuator tests, adaptive resets) is a red outlined lock button, "Actions that change the car", and never the
-  main button on a screen.
+  faults, actuator tests, adaptive resets) is a red outlined button with a lock symbol, and never the main button on a
+  screen. The header's "Actions that change the car" button is one of these.
 - **Rule 3: confirmation before any change to the car.** The dialog has:
   - a red top band reading "This changes the car";
   - the action and the bank, named in full;
