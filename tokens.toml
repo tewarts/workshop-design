@@ -4,7 +4,7 @@
 # It writes design/build/workshop-tokens.css and design/build/theme-tokens.slint.
 # Never edit the files in build/ by hand.
 
-version = "1.1.0"
+version = "1.1.1"
 
 # Each colour has one job. Names are kebab-case; the Slint output keeps them as-is,
 # the CSS output prefixes them with --wm-.
