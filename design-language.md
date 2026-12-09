@@ -1,4 +1,4 @@
-﻿# Workshop manual design language, v1.1 (shared)
+# Workshop manual design language, v1.1.1 (shared)
 
 One look for all of Chad's workshop tools: the SD2 diagnostic app and the WIS data service, and any tool that follows.
 This is v1 from SD2 (`docs/design-language-v1.md`, 2026-12-08, the "Workshop manual" look Chad picked), with the
@@ -64,27 +64,43 @@ so it still works for colour-blind users and on a black-and-white printout.
 | Closed lock | `lock.svg` | Changes the car (SD2 only) |
 
 ## SD2 diagnostic app (tool-specific)
-Unchanged from SD2 v1:
-- Bank colours `left-bank` #C2560F (burnt orange, solid line) and `right-bank` #1F5FA8 (deep blue, dashed line);
-  left bank always on the left. Side-by-side tables: Value, Unit, Left bank, Right bank, Difference.
-- Rule 1: a confirmed or unconfirmed mark on every value, with a legend on the screen.
-- Rule 2: read only by default; "Actions that change the car" is the red outlined lock button.
-- Rule 3: the confirmation dialog before any change to the car (red top band "This changes the car", action and bank
-  in full, undo, preconditions and battery voltage, exact request bytes, recording note, tick box; Cancel is default).
-- Rule 4: replays look like live data; the status strip says "Replay of recording <date, time>".
-- Rule 5: fault states: current = filled red square, stored = red outline square, unknown = dashed ring.
+These are the SD2 v1 rules (`docs/design-language-v1.md`) with the same meaning. The shared sections above hold the
+colours, type and general layout; the points below are the ones only SD2 has.
+- **Header:** the "Read only" badge and the "Actions that change the car" button are on every screen.
+- **Status strip:** which banks are connected (address and line), whether this is live or a replay, and the session
+  time. Bank addresses: left bank = address 14, right bank = address 11.
+- **Banks:** colours `left-bank` #C2560F (burnt orange, solid line) and `right-bank` #1F5FA8 (deep blue, dashed line).
+  Left bank always on the left, right bank always on the right, in every table, graph and list. Side-by-side tables:
+  Value, Unit, Left bank, Right bank, Difference.
+- **Rule 1: confirmed or unconfirmed on every value**, with a legend on the screen. The same mark is used for faults and
+  actions whose meaning is unconfirmed.
+- **Rule 2: read only by default.** The "Read only" badge is always visible. Anything that changes the car (clearing
+  faults, actuator tests, adaptive resets) is a red outlined lock button, "Actions that change the car", and never the
+  main button on a screen.
+- **Rule 3: confirmation before any change to the car.** The dialog has:
+  - a red top band reading "This changes the car";
+  - the action and the bank, named in full;
+  - what it does, and whether it can be undone;
+  - preconditions (for example engine off), and live battery voltage;
+  - the exact request bytes, and "sent once, never repeated";
+  - a note that it is written to the session recording;
+  - a tick box the user must tick before the red button turns on. Cancel is the solid, default button.
+- **Rule 4: recording and replay** look the same as live data. The status strip says "Replay of recording <date, time>"
+  so a replay is never mistaken for a live car.
+- **Rule 5: fault states.** Current = filled red square, stored = red outline square, not yet run / unknown = dashed
+  ring. The counts of current and stored faults are shown in large numbers at the top of each bank.
 
 ## WIS data service (tool-specific)
 - **Car first.** The user picks a car (VIN, or model, engine and gearbox) or "Browse all models". The car sits in the
   header with a "Change" button. Everything is filtered to that car.
-- **Applies to** is one line, "âœ“ Applies to your car", with the full validity behind "Show all models".
+- **Applies to** is one line, "✓ Applies to your car", with the full validity behind "Show all models".
   A page reached that does not fit the car shows a grey `row-note` banner "Not listed for your car" and is shown in full.
 - **Torque and test tables** show only the car's engine column, headed "Your engine 113.988"; other engines go behind
   an "Other engines" toggle. Repeated blocks of the same table are merged.
 - **References** (notes, special tools) are a compact "Before you start" list of reference rows; notes only for other
   models collapse under "N notes for other models". Danger notices stay full callouts.
 - **Wiring diagrams**: wires drawn in their real colours from the printed labels (`[wire]` tokens). The drawing keeps the
-  short code ("0.75 RD/WH"); hover or tap gives it in words ("0.75 mmÂ², red with white stripe") plus, where known, what the
+  short code ("0.75 RD/WH"); hover or tap gives it in words ("0.75 mm², red with white stripe") plus, where known, what the
   wire carries (power, ground, bus) and where it goes. Anything inferred says "inferred". A colour legend sits above the
   diagram. White wires get a grey edge so they show on white.
 - **Figures**: shown with their legend underneath. Planned for later (not in the first build): hover a callout in the figure to reveal its legend label, found by text recognition at extraction time and marked best effort. No zoom or pan.
