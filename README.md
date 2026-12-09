@@ -1,12 +1,17 @@
-# Workshop manual design kit
+# Workshop design and framework
 
-The shared look for Chad's workshop tools: the SD2 diagnostic app (Rust + Slint) and the WIS data service
-(Rust + HTML). One set of rules, colours, fonts and symbols, so the tools stay consistent.
+Shared by Chad's workshop tools: the SD2 diagnostic app (Rust + Slint) and the WIS data service
+(Rust + HTML), and meant for more makers and information sources later. Each tool includes this
+private repo (`tewarts/workshop-design`) as a git submodule, `design/` in `wis-service`.
 
-This folder is self-contained. It lives in `wis-service/design/` for now and is meant to move to its own private
-repo, `workshop-design`, which both projects then include as a git submodule at `design/`.
+It has two separate parts:
 
-## What is here
+1. **Design kit** (the top level of this repo): the look. Rules, colours, fonts and symbols, so
+   every tool looks like one program.
+2. **Framework** (`framework/`): the structure. How to call an information service for vehicles,
+   documents, pages and pictures, and how to build a service for another source the same way.
+
+## Part 1: design kit
 | Path | What it is |
 |---|---|
 | `design-language.md` | The rules: shared parts first, then SD2-only and WIS-only parts. |
@@ -17,14 +22,21 @@ repo, `workshop-design`, which both projects then include as a git submodule at 
 | `fonts/` | IBM Plex Sans, Sans Condensed and Mono, with `OFL.txt` (SIL Open Font License 1.1). |
 | `icons/` | Danger, info, tool, confirmed, unconfirmed and lock symbols as SVG. |
 | `reference.html` | Generated. Every shared piece on one page; open it in a browser. |
+| `HANDOFF-SD2.md` | Prompt for the SD2 engineer to adopt the kit. |
 
-## Changing the look
+### Changing the look
 1. Edit `tokens.toml` (and `design-language.md` if a rule changes). Bump `version` in `tokens.toml`.
 2. Run `python -I design/tools/gen_tokens.py`.
 3. Check `reference.html`, commit, and update the submodule pointer in each tool.
 
 Never edit `build/` or `reference.html` by hand. Tool-specific components (SD2's `Btn`, `Chip`, `Notice` in Slint;
 WIS page CSS) stay in each tool, but take every colour, font and size from the generated tokens.
+
+## Part 2: framework
+| Path | What it is |
+|---|---|
+| `framework/service-contract.md` | The calling contract v1: every request and answer, with WIS's own terms as aliases. |
+| `framework/new-source-guide.md` | How to build a service for another maker or source: the parts, the rules, the steps. |
 
 ## Including it in a tool
 ```
