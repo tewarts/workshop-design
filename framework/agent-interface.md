@@ -57,8 +57,8 @@ right number."). Unknown tool names are protocol errors.
 
 | Anchor | Points at |
 |---|---|
-| `#step-N` | step N on a page with one list of steps |
-| `#remove-N`, `#install-N` | step N of the Remove or Install list on "Remove, install" pages |
+| `#step-N` | step N on a page with one list of steps: the number the source gives the step where it numbers them, else its position |
+| `#remove-N`, `#install-N` | step N of the Remove list (numbered like `#step-N`) or the Install list (by position) on "Remove, install" pages |
 | `#figN` | figure N |
 
 Opening a page at an anchor opens any collapsed section holding it, scrolls to it and highlights it.
