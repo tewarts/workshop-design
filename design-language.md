@@ -1,4 +1,4 @@
-# Workshop manual design language, v1.1 (shared)
+﻿# Workshop manual design language, v1.1 (shared)
 
 One look for all of Chad's workshop tools: the SD2 diagnostic app and the WIS data service, and any tool that follows.
 This is v1 from SD2 (`docs/design-language-v1.md`, 2026-12-08, the "Workshop manual" look Chad picked), with the
@@ -77,17 +77,17 @@ Unchanged from SD2 v1:
 ## WIS data service (tool-specific)
 - **Car first.** The user picks a car (VIN, or model, engine and gearbox) or "Browse all models". The car sits in the
   header with a "Change" button. Everything is filtered to that car.
-- **Applies to** is one line, "✓ Applies to your car", with the full validity behind "Show all models".
+- **Applies to** is one line, "âœ“ Applies to your car", with the full validity behind "Show all models".
   A page reached that does not fit the car shows a grey `row-note` banner "Not listed for your car" and is shown in full.
 - **Torque and test tables** show only the car's engine column, headed "Your engine 113.988"; other engines go behind
   an "Other engines" toggle. Repeated blocks of the same table are merged.
 - **References** (notes, special tools) are a compact "Before you start" list of reference rows; notes only for other
   models collapse under "N notes for other models". Danger notices stay full callouts.
 - **Wiring diagrams**: wires drawn in their real colours from the printed labels (`[wire]` tokens). The drawing keeps the
-  short code ("0.75 RD/WH"); hover or tap gives it in words ("0.75 mm², red with white stripe") plus, where known, what the
+  short code ("0.75 RD/WH"); hover or tap gives it in words ("0.75 mmÂ², red with white stripe") plus, where known, what the
   wire carries (power, ground, bus) and where it goes. Anything inferred says "inferred". A colour legend sits above the
   diagram. White wires get a grey edge so they show on white.
-- **Figures**: zoom and pan, legend beside the figure.
+- **Figures**: shown with their legend underneath. Planned for later (not in the first build): hover a callout in the figure to reveal its legend label, found by text recognition at extraction time and marked best effort. No zoom or pan.
 
 ## Still open
 - App names and logos.
