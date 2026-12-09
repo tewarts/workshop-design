@@ -1,0 +1,76 @@
+# Workshop manual design tokens: the one source for colours, type and sizes.
+# Shared by the SD2 diagnostic app (Slint) and the WIS data service (HTML/CSS).
+# Edit here, then run:  python -I design/tools/gen_tokens.py
+# It writes design/build/workshop-tokens.css and design/build/theme-tokens.slint.
+# Never edit the files in build/ by hand.
+
+version = "1.1.0"
+
+# Each colour has one job. Names are kebab-case; the Slint output keeps them as-is,
+# the CSS output prefixes them with --wm-.
+[colour]
+paper = "#F6F7F5"           # page / screen background
+white = "#FFFFFF"           # header bar, graphs, dialogs, tables, figures
+ink = "#1A1F24"             # text, rules, the "confirmed" mark
+grey = "#56606A"            # units, captions, secondary text (4.5:1 on paper)
+hairline = "#C9CFD4"        # thin section lines, outlines
+hairline-light = "#D5DADE"  # thin row lines
+row-note = "#E6E9EB"        # neutral tint: a row or banner that needs a look (never red)
+ink-hover = "#323A42"       # hover on a solid ink button
+red = "#B0102B"             # ONLY danger: SD2 actions that change the car and faults; WIS danger notices
+red-hover-tint = "#FBEFF1"  # hover on a red outlined button
+left-bank = "#C2560F"       # SD2: everything belonging to the left bank (address 14)
+right-bank = "#1F5FA8"      # SD2: everything belonging to the right bank (address 11)
+
+# Wire colours for wiring diagrams (WIS). Keyed by the DIN 72551 code printed on the diagram.
+# Always shown with the code and, on hover/tap, the colour in words; never colour alone.
+[wire]
+BK = { hex = "#1A1F24", name = "black" }
+BN = { hex = "#7A4A22", name = "brown" }
+RD = { hex = "#D0202E", name = "red" }
+OG = { hex = "#EE7A12", name = "orange" }
+YE = { hex = "#E8C600", name = "yellow" }
+GN = { hex = "#1E9A48", name = "green" }
+BU = { hex = "#1F5FC8", name = "blue" }
+VT = { hex = "#7B3FB0", name = "violet" }
+GY = { hex = "#8A939B", name = "grey" }
+WH = { hex = "#FFFFFF", name = "white" }
+PK = { hex = "#E86FA6", name = "pink" }
+TQ = { hex = "#1BA8B0", name = "turquoise" }
+
+[font]
+sans = "IBM Plex Sans"                  # body text, names of values
+condensed = "IBM Plex Sans Condensed"   # headings, column heads, buttons, big live numbers
+mono = "IBM Plex Mono"                  # raw bytes, fault codes, document numbers only
+
+# Font files in design/fonts/ (SIL OFL 1.1, see design/fonts/OFL.txt).
+[font-files]
+sans-regular = "IBMPlexSans-Regular.ttf"
+sans-semibold = "IBMPlexSans-SemiBold.ttf"
+condensed-regular = "IBMPlexSansCondensed-Regular.ttf"
+condensed-semibold = "IBMPlexSansCondensed-SemiBold.ttf"
+mono-regular = "IBMPlexMono-Regular.ttf"
+
+# Sizes in px.
+[size]
+page-title = 24
+section-heading = 19
+live-value = 20
+body = 15.5
+caption = 13.5
+column-head = 15
+button = 17
+target-min = 44          # minimum click/tap target (gloves, touch screens)
+radius = 3               # corners of buttons, badges, chips' inner shapes
+rule = 1                 # hairline rules
+rule-firm = 2            # firm rule under a heading or a table header
+notice-bar = 4           # left bar of an information notice
+notice-bar-strong = 10   # left bar of a warning/problem notice; WIS danger uses a 6 px red top band
+
+[space]
+xs = 4
+s = 8
+m = 12
+l = 16
+xl = 24
+xxl = 32

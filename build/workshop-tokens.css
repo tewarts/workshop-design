@@ -1,0 +1,54 @@
+/* Generated from design/tokens.toml by design/tools/gen_tokens.py. Do not edit by hand. Version 1.1.0. */
+@font-face{font-family:'IBM Plex Sans';src:url(../fonts/IBMPlexSans-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(../fonts/IBMPlexSans-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Condensed';src:url(../fonts/IBMPlexSansCondensed-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Condensed';src:url(../fonts/IBMPlexSansCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(../fonts/IBMPlexMono-Regular.ttf);font-weight:400;font-display:swap}
+:root{
+  --wm-paper:#F6F7F5;
+  --wm-white:#FFFFFF;
+  --wm-ink:#1A1F24;
+  --wm-grey:#56606A;
+  --wm-hairline:#C9CFD4;
+  --wm-hairline-light:#D5DADE;
+  --wm-row-note:#E6E9EB;
+  --wm-ink-hover:#323A42;
+  --wm-red:#B0102B;
+  --wm-red-hover-tint:#FBEFF1;
+  --wm-left-bank:#C2560F;
+  --wm-right-bank:#1F5FA8;
+  --wm-font-sans:'IBM Plex Sans',system-ui,sans-serif;
+  --wm-font-condensed:'IBM Plex Sans Condensed',system-ui,sans-serif;
+  --wm-font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --wm-page-title:24px;
+  --wm-section-heading:19px;
+  --wm-live-value:20px;
+  --wm-body:15.5px;
+  --wm-caption:13.5px;
+  --wm-column-head:15px;
+  --wm-button:17px;
+  --wm-target-min:44px;
+  --wm-radius:3px;
+  --wm-rule:1px;
+  --wm-rule-firm:2px;
+  --wm-notice-bar:4px;
+  --wm-notice-bar-strong:10px;
+  --wm-space-xs:4px;
+  --wm-space-s:8px;
+  --wm-space-m:12px;
+  --wm-space-l:16px;
+  --wm-space-xl:24px;
+  --wm-space-xxl:32px;
+  --wm-wire-bk:#1A1F24;
+  --wm-wire-bn:#7A4A22;
+  --wm-wire-rd:#D0202E;
+  --wm-wire-og:#EE7A12;
+  --wm-wire-ye:#E8C600;
+  --wm-wire-gn:#1E9A48;
+  --wm-wire-bu:#1F5FC8;
+  --wm-wire-vt:#7B3FB0;
+  --wm-wire-gy:#8A939B;
+  --wm-wire-wh:#FFFFFF;
+  --wm-wire-pk:#E86FA6;
+  --wm-wire-tq:#1BA8B0;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop manual design kit</title>
+<link rel="stylesheet" href="build/workshop-tokens.css">
+<style>
+body{margin:0;background:var(--wm-paper);color:var(--wm-ink);font:400 var(--wm-body)/1.5 var(--wm-font-sans);font-variant-numeric:tabular-nums}
+.bar{background:var(--wm-white);border-bottom:1px solid var(--wm-ink);display:flex;align-items:center;gap:24px;padding:0 24px;height:56px}
+.bar b{font:600 16px var(--wm-font-condensed)}
+.badge{margin-left:auto;font:600 12.5px var(--wm-font-condensed);border:1.25px solid var(--wm-ink);border-radius:var(--wm-radius);padding:3px 8px}
+main{max-width:920px;margin:0 auto;padding:28px 24px 64px}
+h1{font:600 var(--wm-page-title) var(--wm-font-condensed);margin:0 0 6px;padding-bottom:6px;border-bottom:var(--wm-rule-firm) solid var(--wm-ink)}
+h2{font:600 var(--wm-section-heading) var(--wm-font-condensed);margin:32px 0 10px;padding-top:10px;border-top:1px solid var(--wm-ink)}
+p.caption,.code{color:var(--wm-grey);font-size:var(--wm-caption)}
+.code{font-family:var(--wm-font-mono)}
+ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px}
+ul.grid li{display:flex;align-items:center;gap:10px}
+.sw{width:40px;height:28px;border:1px solid var(--wm-hairline)}
+.wire{width:40px;height:6px;border-radius:2px;outline:1px solid var(--wm-grey)}
+.btn{display:inline-flex;align-items:center;min-height:var(--wm-target-min);padding:0 18px;font:600 var(--wm-button) var(--wm-font-condensed);border:2px solid var(--wm-ink);border-radius:var(--wm-radius);background:var(--wm-white);color:var(--wm-ink);margin-right:10px}
+.btn.primary{background:var(--wm-ink);color:var(--wm-white)}
+.btn.red{border-color:var(--wm-red);color:var(--wm-red);gap:10px}
+.notice{display:flex;background:var(--wm-white);border:1px solid var(--wm-ink);margin:10px 0}
+.notice::before{content:'';width:var(--wm-notice-bar);background:var(--wm-ink)}
+.notice.problem::before{width:var(--wm-notice-bar-strong)}
+.notice div{padding:12px}
+.danger{background:var(--wm-white);border:1.5px solid var(--wm-red);border-top:6px solid var(--wm-red);padding:12px 16px;margin:10px 0}
+.danger b{color:var(--wm-red);font:600 15px var(--wm-font-condensed);display:flex;gap:10px;align-items:center}
+.banner{background:var(--wm-row-note);border:1px solid var(--wm-hairline);border-left:6px solid var(--wm-grey);padding:12px 16px}
+ul.ref{list-style:none;padding:0;border-top:1px solid var(--wm-ink);background:var(--wm-white)}
+ul.ref li{display:grid;grid-template-columns:22px 1fr auto 170px;gap:10px;align-items:center;min-height:var(--wm-target-min);padding:4px 10px;border-bottom:1px solid var(--wm-hairline-light)}
+ul.ref a{color:var(--wm-ink);font-weight:600;text-decoration:none}
+.type p{margin:4px 0}
+</style></head><body>
+<div class="bar"><b>Workshop manual design kit</b><span class="code">tokens v1.1.0</span><span class="badge">Information only</span></div>
+<main><h1>Workshop manual design kit</h1>
+<p class="caption">Shared by SD2 and the WIS data service. Generated from tokens.toml; the rules are in design-language.md.</p>
+<h2>Colours</h2><ul class="grid"><li><span class="sw" style="background:var(--wm-paper)"></span><b>paper</b><span class="code">#F6F7F5</span></li><li><span class="sw" style="background:var(--wm-white)"></span><b>white</b><span class="code">#FFFFFF</span></li><li><span class="sw" style="background:var(--wm-ink)"></span><b>ink</b><span class="code">#1A1F24</span></li><li><span class="sw" style="background:var(--wm-grey)"></span><b>grey</b><span class="code">#56606A</span></li><li><span class="sw" style="background:var(--wm-hairline)"></span><b>hairline</b><span class="code">#C9CFD4</span></li><li><span class="sw" style="background:var(--wm-hairline-light)"></span><b>hairline-light</b><span class="code">#D5DADE</span></li><li><span class="sw" style="background:var(--wm-row-note)"></span><b>row-note</b><span class="code">#E6E9EB</span></li><li><span class="sw" style="background:var(--wm-ink-hover)"></span><b>ink-hover</b><span class="code">#323A42</span></li><li><span class="sw" style="background:var(--wm-red)"></span><b>red</b><span class="code">#B0102B</span></li><li><span class="sw" style="background:var(--wm-red-hover-tint)"></span><b>red-hover-tint</b><span class="code">#FBEFF1</span></li><li><span class="sw" style="background:var(--wm-left-bank)"></span><b>left-bank</b><span class="code">#C2560F</span></li><li><span class="sw" style="background:var(--wm-right-bank)"></span><b>right-bank</b><span class="code">#1F5FA8</span></li></ul>
+<h2>Type</h2><div class="type">
+<p style="font:600 24px var(--wm-font-condensed)">Page title, Plex Sans Condensed 24</p>
+<p style="font:600 19px var(--wm-font-condensed)">Section heading, Plex Sans Condensed 19</p>
+<p>Body text, Plex Sans 15.5. Numbers use fixed-width digits: 1234567890.</p>
+<p class="caption">Caption, Plex Sans 13.5, grey</p>
+<p><span class="code" style="color:var(--wm-ink)">AR54.10-P-1129-01A  04 30 FE 04 FF 35</span> Plex Mono, identifiers only</p></div>
+<h2>Buttons</h2><p><span class="btn primary">Use this car</span><span class="btn">Browse all models</span>
+<span class="btn red"><img src="icons/lock.svg" alt="" height="20">Actions that change the car</span></p>
+<h2>Notices</h2>
+<div class="notice"><div>Information notice: ink outline, 4 px bar.</div></div>
+<div class="notice problem"><div><b>Problem</b> Problem notice: 10 px bar.</div></div>
+<div class="danger"><b><img src="icons/danger.svg" alt=""> Danger</b>Risk of explosion. Red only ever means danger.</div>
+<div class="banner"><b>Not listed for your car.</b> Neutral banner for a page that does not fit the picked car.</div>
+<h2>Reference rows</h2><ul class="ref">
+<li><img src="icons/info.svg" alt=""><a href="#">Notes on battery</a><span class="caption">Topical note</span><span class="code">AH54.10-P-0001-01A</span></li>
+<li><img src="icons/tool.svg" alt=""><a href="#">Battery tester <span class="code">000 588 02 19 00</span></a><span class="caption">Special tool</span><span class="code">WS54.00-N-3006B</span></li></ul>
+<h2>Symbols</h2><ul class="grid"><li><img src="icons/danger.svg" alt=""> danger</li><li><img src="icons/info.svg" alt=""> info</li><li><img src="icons/tool.svg" alt=""> tool</li><li><img src="icons/confirmed.svg" alt=""> confirmed</li><li><img src="icons/unconfirmed.svg" alt=""> unconfirmed</li><li><img src="icons/lock.svg" alt=""> lock</li></ul>
+<h2>Wire colours</h2><ul class="grid"><li><span class="wire" style="background:#1A1F24"></span><b>BK</b> black</li><li><span class="wire" style="background:#7A4A22"></span><b>BN</b> brown</li><li><span class="wire" style="background:#D0202E"></span><b>RD</b> red</li><li><span class="wire" style="background:#EE7A12"></span><b>OG</b> orange</li><li><span class="wire" style="background:#E8C600"></span><b>YE</b> yellow</li><li><span class="wire" style="background:#1E9A48"></span><b>GN</b> green</li><li><span class="wire" style="background:#1F5FC8"></span><b>BU</b> blue</li><li><span class="wire" style="background:#7B3FB0"></span><b>VT</b> violet</li><li><span class="wire" style="background:#8A939B"></span><b>GY</b> grey</li><li><span class="wire" style="background:#FFFFFF"></span><b>WH</b> white</li><li><span class="wire" style="background:#E86FA6"></span><b>PK</b> pink</li><li><span class="wire" style="background:#1BA8B0"></span><b>TQ</b> turquoise</li></ul>
+</main></body></html>

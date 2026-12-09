@@ -1,0 +1,144 @@
+"""Generate the CSS and Slint token files from design/tokens.toml.
+
+Usage (from anywhere):  python -I design/tools/gen_tokens.py
+Writes design/build/workshop-tokens.css and design/build/theme-tokens.slint.
+Standard library only (tomllib), so it runs on any machine with Python 3.11+.
+"""
+import pathlib
+import tomllib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HEADER = 'Generated from design/tokens.toml by design/tools/gen_tokens.py. Do not edit by hand.'
+
+# Names SD2's theme.slint already uses, kept so SD2 can switch to this file without renames.
+SLINT_ALIASES = {'change-red': 'red'}
+
+
+def css(t):
+    f = t['font-files']
+    out = [f'/* {HEADER} Version {t["version"]}. */']
+    faces = [('sans', 'sans-regular', 400), ('sans', 'sans-semibold', 600),
+             ('condensed', 'condensed-regular', 400), ('condensed', 'condensed-semibold', 600),
+             ('mono', 'mono-regular', 400)]
+    for fam, key, weight in faces:
+        out.append(f"@font-face{{font-family:'{t['font'][fam]}';src:url(../fonts/{f[key]});"
+                   f"font-weight:{weight};font-display:swap}}")
+    out.append(':root{')
+    for k, v in t['colour'].items():
+        out.append(f'  --wm-{k}:{v};')
+    for k, v in t['font'].items():
+        out.append(f"  --wm-font-{k}:'{v}',system-ui,sans-serif;" if k != 'mono'
+                   else f"  --wm-font-{k}:'{v}',ui-monospace,monospace;")
+    for k, v in t['size'].items():
+        out.append(f'  --wm-{k}:{v}px;')
+    for k, v in t['space'].items():
+        out.append(f'  --wm-space-{k}:{v}px;')
+    for k, v in t['wire'].items():
+        out.append(f'  --wm-wire-{k.lower()}:{v["hex"]};')
+    out.append('}')
+    return '\n'.join(out) + '\n'
+
+
+def slint(t):
+    f = t['font-files']
+    out = [f'// {HEADER} Version {t["version"]}.', '']
+    for key in ('sans-regular', 'sans-semibold', 'condensed-regular', 'condensed-semibold', 'mono-regular'):
+        out.append(f'import "../fonts/{f[key]}";')
+    out += ['', 'export global Palette {']
+    for k, v in t['colour'].items():
+        out.append(f'    out property <color> {k}: {v};')
+    for alias, src in SLINT_ALIASES.items():
+        out.append(f'    out property <color> {alias}: {t["colour"][src]};  // alias of {src}')
+    out += ['}', '', 'export global Fonts {']
+    for k, v in t['font'].items():
+        out.append(f'    out property <string> {k}: "{v}";')
+    out += ['}', '', 'export global Sizes {']
+    for k, v in t['size'].items():
+        out.append(f'    out property <length> {k}: {v}px;')
+    for k, v in t['space'].items():
+        out.append(f'    out property <length> space-{k}: {v}px;')
+    out += ['}', '', 'export global WireColours {']
+    for k, v in t['wire'].items():
+        out.append(f'    out property <color> {k.lower()}: {v["hex"]};  // {v["name"]}')
+    out.append('}')
+    return '\n'.join(out) + '\n'
+
+
+def reference(t):
+    """design/reference.html: every shared piece on one page, drawn from the generated CSS."""
+    sw = ''.join(f'<li><span class="sw" style="background:var(--wm-{k})"></span><b>{k}</b><span class="code">{v}</span></li>'
+                 for k, v in t['colour'].items())
+    wires = ''.join(f'<li><span class="wire" style="background:{v["hex"]}"></span><b>{k}</b> {v["name"]}</li>'
+                    for k, v in t['wire'].items())
+    icons = ''.join(f'<li><img src="icons/{n}.svg" alt=""> {n}</li>'
+                    for n in ('danger', 'info', 'tool', 'confirmed', 'unconfirmed', 'lock'))
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop manual design kit</title>
+<link rel="stylesheet" href="build/workshop-tokens.css">
+<style>
+body{{margin:0;background:var(--wm-paper);color:var(--wm-ink);font:400 var(--wm-body)/1.5 var(--wm-font-sans);font-variant-numeric:tabular-nums}}
+.bar{{background:var(--wm-white);border-bottom:1px solid var(--wm-ink);display:flex;align-items:center;gap:24px;padding:0 24px;height:56px}}
+.bar b{{font:600 16px var(--wm-font-condensed)}}
+.badge{{margin-left:auto;font:600 12.5px var(--wm-font-condensed);border:1.25px solid var(--wm-ink);border-radius:var(--wm-radius);padding:3px 8px}}
+main{{max-width:920px;margin:0 auto;padding:28px 24px 64px}}
+h1{{font:600 var(--wm-page-title) var(--wm-font-condensed);margin:0 0 6px;padding-bottom:6px;border-bottom:var(--wm-rule-firm) solid var(--wm-ink)}}
+h2{{font:600 var(--wm-section-heading) var(--wm-font-condensed);margin:32px 0 10px;padding-top:10px;border-top:1px solid var(--wm-ink)}}
+p.caption,.code{{color:var(--wm-grey);font-size:var(--wm-caption)}}
+.code{{font-family:var(--wm-font-mono)}}
+ul.grid{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px}}
+ul.grid li{{display:flex;align-items:center;gap:10px}}
+.sw{{width:40px;height:28px;border:1px solid var(--wm-hairline)}}
+.wire{{width:40px;height:6px;border-radius:2px;outline:1px solid var(--wm-grey)}}
+.btn{{display:inline-flex;align-items:center;min-height:var(--wm-target-min);padding:0 18px;font:600 var(--wm-button) var(--wm-font-condensed);border:2px solid var(--wm-ink);border-radius:var(--wm-radius);background:var(--wm-white);color:var(--wm-ink);margin-right:10px}}
+.btn.primary{{background:var(--wm-ink);color:var(--wm-white)}}
+.btn.red{{border-color:var(--wm-red);color:var(--wm-red);gap:10px}}
+.notice{{display:flex;background:var(--wm-white);border:1px solid var(--wm-ink);margin:10px 0}}
+.notice::before{{content:'';width:var(--wm-notice-bar);background:var(--wm-ink)}}
+.notice.problem::before{{width:var(--wm-notice-bar-strong)}}
+.notice div{{padding:12px}}
+.danger{{background:var(--wm-white);border:1.5px solid var(--wm-red);border-top:6px solid var(--wm-red);padding:12px 16px;margin:10px 0}}
+.danger b{{color:var(--wm-red);font:600 15px var(--wm-font-condensed);display:flex;gap:10px;align-items:center}}
+.banner{{background:var(--wm-row-note);border:1px solid var(--wm-hairline);border-left:6px solid var(--wm-grey);padding:12px 16px}}
+ul.ref{{list-style:none;padding:0;border-top:1px solid var(--wm-ink);background:var(--wm-white)}}
+ul.ref li{{display:grid;grid-template-columns:22px 1fr auto 170px;gap:10px;align-items:center;min-height:var(--wm-target-min);padding:4px 10px;border-bottom:1px solid var(--wm-hairline-light)}}
+ul.ref a{{color:var(--wm-ink);font-weight:600;text-decoration:none}}
+.type p{{margin:4px 0}}
+</style></head><body>
+<div class="bar"><b>Workshop manual design kit</b><span class="code">tokens v{t["version"]}</span><span class="badge">Information only</span></div>
+<main><h1>Workshop manual design kit</h1>
+<p class="caption">Shared by SD2 and the WIS data service. Generated from tokens.toml; the rules are in design-language.md.</p>
+<h2>Colours</h2><ul class="grid">{sw}</ul>
+<h2>Type</h2><div class="type">
+<p style="font:600 24px var(--wm-font-condensed)">Page title, Plex Sans Condensed 24</p>
+<p style="font:600 19px var(--wm-font-condensed)">Section heading, Plex Sans Condensed 19</p>
+<p>Body text, Plex Sans 15.5. Numbers use fixed-width digits: 1234567890.</p>
+<p class="caption">Caption, Plex Sans 13.5, grey</p>
+<p><span class="code" style="color:var(--wm-ink)">AR54.10-P-1129-01A  04 30 FE 04 FF 35</span> Plex Mono, identifiers only</p></div>
+<h2>Buttons</h2><p><span class="btn primary">Use this car</span><span class="btn">Browse all models</span>
+<span class="btn red"><img src="icons/lock.svg" alt="" height="20">Actions that change the car</span></p>
+<h2>Notices</h2>
+<div class="notice"><div>Information notice: ink outline, 4 px bar.</div></div>
+<div class="notice problem"><div><b>Problem</b> Problem notice: 10 px bar.</div></div>
+<div class="danger"><b><img src="icons/danger.svg" alt=""> Danger</b>Risk of explosion. Red only ever means danger.</div>
+<div class="banner"><b>Not listed for your car.</b> Neutral banner for a page that does not fit the picked car.</div>
+<h2>Reference rows</h2><ul class="ref">
+<li><img src="icons/info.svg" alt=""><a href="#">Notes on battery</a><span class="caption">Topical note</span><span class="code">AH54.10-P-0001-01A</span></li>
+<li><img src="icons/tool.svg" alt=""><a href="#">Battery tester <span class="code">000 588 02 19 00</span></a><span class="caption">Special tool</span><span class="code">WS54.00-N-3006B</span></li></ul>
+<h2>Symbols</h2><ul class="grid">{icons}</ul>
+<h2>Wire colours</h2><ul class="grid">{wires}</ul>
+</main></body></html>
+'''
+
+
+def main():
+    t = tomllib.loads((ROOT / 'tokens.toml').read_text(encoding='utf-8'))
+    build = ROOT / 'build'
+    build.mkdir(exist_ok=True)
+    (build / 'workshop-tokens.css').write_text(css(t), encoding='utf-8', newline='\n')
+    (build / 'theme-tokens.slint').write_text(slint(t), encoding='utf-8', newline='\n')
+    (ROOT / 'reference.html').write_text(reference(t), encoding='utf-8', newline='\n')
+    print('wrote build/workshop-tokens.css, build/theme-tokens.slint and reference.html, tokens version', t['version'])
+
+
+if __name__ == '__main__':
+    main()
