@@ -26,14 +26,8 @@ repo, `workshop-design`, which both projects then include as a git submodule at 
 Never edit `build/` or `reference.html` by hand. Tool-specific components (SD2's `Btn`, `Chip`, `Notice` in Slint;
 WIS page CSS) stay in each tool, but take every colour, font and size from the generated tokens.
 
-## Moving this folder to its own repo
-With the empty private repo `tewarts/workshop-design` created, from the `wis-service` checkout:
-
+## Including it in a tool
 ```
-git subtree split --prefix design -b design-only
-git push https://github.com/tewarts/workshop-design.git design-only:main
-git rm -r design && git commit -m "Move design kit to workshop-design"
 git submodule add https://github.com/tewarts/workshop-design.git design
+git submodule update --init      # after a fresh clone
 ```
-
-That keeps this folder's history.

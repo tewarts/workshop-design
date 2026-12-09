@@ -9,9 +9,8 @@ shared design kit from SD2's own "Workshop manual" design language v1. Your job 
 can't drift apart. Chad has said not to move or delete SD2's existing design files without his OK, so work on a
 branch, keep SD2 building at every step, and show him the result before anything replaces the current files.
 
-**Where the kit is.** It's in the `design/` folder of `tewarts/wis-service`, and is planned to move to its own private
-repo, `tewarts/workshop-design`. If that repo exists, use it. If it doesn't, ask Chad whether to create it rather than
-copying files by hand. The kit holds:
+**Where the kit is.** It's the private repo `tewarts/workshop-design`. Include it; don't copy files by hand. The kit
+holds:
 - `design-language.md`: v1.1 of the rules. SD2's v1 is carried over unchanged in the "SD2 diagnostic app" section; the
   shared parts are generalized, and a WIS section is added.
 - `tokens.toml`: the single source for colours, fonts, sizes and spacing.
@@ -29,7 +28,7 @@ copying files by hand. The kit holds:
 1. **Read and compare.** Read the kit's `design-language.md` and compare it with SD2's `docs/design-language-v1.md`.
    Report any rule that changed in meaning for SD2. There should be none: only wording was generalized, and the
    hex values match.
-2. **Include the kit.** Once `workshop-design` exists, add it as a git submodule at `code/design/`, or another place that
+2. **Include the kit.** Add `workshop-design` as a git submodule at `code/design/`, or another place that
    suits the workspace. SD2 is cross-built from Linux to `x86_64-pc-windows-gnu`, so make sure the build checks out the
    submodule there.
 3. **Take tokens from the kit.** In `code/crates/sd2-suite/ui/theme.slint`, remove the local `Palette` and `Fonts`
