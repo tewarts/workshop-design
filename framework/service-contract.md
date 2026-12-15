@@ -39,7 +39,7 @@ marked *WIS alias* is accepted by the WIS service only.
 | Request | Answer |
 |---|---|
 | `GET /about` | `{source: {name, release, language}, scope, vehicle: {id, name, engine, gearbox, documents}, counts: {...}}` |
-| `GET /vehicles?q=203076` | `[{id, kind, name}]`; `q` matches the id (dots ignored), the name, or a VIN. In a store of every model: models only, with `engine` and `vehicle_type`, at most 200 |
+| `GET /vehicles?q=203076` | `[{id, kind, name}]`; `q` matches the id (dots ignored), the name, or a VIN. *v1.1*, store of every model: `q` is any identifying text (VIN or part of one, model or unit code, names, chassis designation, fuel, year; see `agent-interface.md`), each hit with `engine`, `division`, `family`, `years` and `matched` (what matched, and whether from the source or our aliases); at most 200 |
 | `GET /vehicles/{id}` | `{id, kind, name, parts: [{id, kind, ...}]}`; `203076`, `203.076` and a VIN all work |
 | `GET /sections` | `[{id: "14", name, documents, children: [{id: "14.30", name, documents}]}]`, only sections with documents for the vehicle |
 | `GET /kinds` | `[{id: "ar", name, documents}]` |
@@ -48,7 +48,7 @@ marked *WIS alias* is accepted by the WIS service only.
 | `GET /documents/{id}.html` | the page; `?all=1` shows it without filtering to the vehicle; `?car=` opens it for that vehicle and makes it the browser's vehicle. Anchors `#step-N`, `#remove-N`, `#install-N`, `#figN` open it at a step or figure |
 | `GET /documents/{id}.txt` | the page as structured text for agents, wording unchanged, starting `Page: <url>` (`text/markdown`) |
 | `GET /pictures/{id}` | the picture file (PNG, JPEG, SVG); an extension after the id is ignored |
-| `GET /search?q=` | `[{id, title, kind, section, snippet, for_car}]`, at most `limit` (default and most 100), title matches first; every word must appear. The vehicle's documents first (`for_car: true`), then others. `all=1`: one ranking over every document |
+| `GET /search?q=` | `[{id, title, kind, section, snippet, for_car}]`, at most `limit` (default and most 100), title matches first; every word must appear. The vehicle's documents first (`for_car: true`), then others. `all=1`: one ranking by relevance alone over every document, no vehicle favoured (the search page does the same when browsing all models) |
 | `GET /search.html?q=` | the search page |
 | `GET /sections/{id}.html`, `GET /` | contents pages |
 | `GET /openapi.json` | OpenAPI 3.1 description of these requests |
