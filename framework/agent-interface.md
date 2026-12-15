@@ -1,11 +1,13 @@
-# Workshop information service: agent interface v1
+# Workshop information service: agent interface v1.1
 
-How an AI assistant (a chatbot, a coding agent, any program driven by a language model) finds,
-reads and pulls up workshop pages. Every information source offers this same interface, beside
-the HTTP calling contract (`service-contract.md`), so an assistant set up once works with every
-make.
+How an AI assistant (a chatbot, a coding agent, any program driven by a language model) finds a
+vehicle, searches and browses its documents, reads them, and pulls up the real page for the
+person. Every information source offers this same interface, beside the HTTP calling contract
+(`service-contract.md`), so an assistant set up once works with every make.
 
-Status: v1, written 2026-12-09 from the working WIS service (`tewarts/wis-service`).
+Status: v1.1, 2026-12-15, from the working WIS service (`tewarts/wis-service`) on a store that
+holds every model in WIS. v1.1 adds `find_vehicle`, the `vehicle` argument, paging and
+`all_models` on search and lists; everything in v1 still works.
 
 ## Three ways in
 
@@ -13,47 +15,82 @@ Status: v1, written 2026-12-09 from the working WIS service (`tewarts/wis-servic
 |---|---|---|
 | **MCP** (Model Context Protocol) | chat assistants and agents that call tools | `POST /mcp` on the service, or the service started with `--mcp` on stdio |
 | **OpenAPI** | agents and tools that call plain HTTP | `GET /openapi.json` describes every request in `service-contract.md` |
-| **Plain text pages** | anything that reads text | `GET /documents/{id}.txt`: the page as structured text |
+| **Plain text pages** | anything that reads text | `GET /documents/{id}.txt?vehicle=`: the page as structured text |
 
 MCP is the main one. The service speaks both eras of the protocol: the stateless 2026-07-28
-revision (version and capabilities in each request's `_meta`, `server/discover`) and the earlier
-`initialize` handshake (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05), so current and older
-assistants both work.
+revision (version in each request's `_meta`, `server/discover`) and the earlier `initialize`
+handshake (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05), so current and older assistants both
+work. An unknown version gets error `-32022` with the list of supported ones.
+
+## Stateless: the vehicle goes in every call
+
+A store may hold one vehicle or every model a maker has. Nothing is remembered between calls:
+every tool that depends on the vehicle takes `vehicle` (the id from `find_vehicle`; a 17-character
+VIN also works). Left out, the store's default vehicle is used, which `get_vehicle` names. So HTTP
+and stdio behave the same, several assistants can share one service, and a call can be retried.
 
 ## The tools
 
-Every source offers these seven tools, with these names and arguments. A source may add tools;
-it must not rename or drop these. All are read-only.
+Every source offers these eight tools, with these names and arguments. A source may add tools; it
+must not rename or drop these. All are read-only.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `get_vehicle` | none | the vehicle, its engine and gearbox, document counts, and the list of document kinds |
-| `search` | `query`, `limit` (default 20) | hits: `{id, title, kind, snippet, url}`; every word must appear, title matches first |
-| `list_sections` | none | the contents: sections and sub-sections with document counts |
-| `list_documents` | `section`, `kind`, `limit` (default 100) | `{total, documents: [{id, title, kind, section}]}` for the vehicle |
-| `read_document` | `number`, `all_models` (default false) | the page as text, starting `Page: <url>` |
-| `open_page` | `number`, `step`, `phase` (`remove` / `install`), `figure`, `open_in_browser` | the page link, at the step or figure if given, as text and a `resource_link`; with `open_in_browser`, also opens it in the browser on the computer running the service |
-| `get_picture` | `number` | photos and drawings as an image; large diagrams (SVG) as a link |
+| `find_vehicle` | `query` (model number, name or VIN), `include_other_kinds` (default false), `limit` (20) | `{vehicles: [{id, name, engine, vehicle_type}], more}` |
+| `get_vehicle` | `vehicle` | `{source, scope, vehicle: {id, name, engine, gearbox, units}, documents, kinds: [{id, name, documents}], page, extras}` |
+| `search` | `query`, `vehicle`, `all_models` (false), `limit` (10, max 50), `offset` | `{vehicle, scope, hits: [{id, title, kind, section, snippet, url}], more, next_offset}`; every word must appear, title matches first |
+| `list_sections` | `vehicle`, `section`, `expand`, `all_models` | main sections with counts; with `section: "15"` its sub-sections; `expand` gives the whole tree |
+| `list_documents` | `vehicle`, `section` (`15` or `15.10`), `kind`, `title` (words), `all_models`, `limit` (50, max 200), `offset` | `{vehicle, total, offset, documents: [{id, title, kind, section, url}], next_offset}` |
+| `read_document` | `number`, `vehicle`, `all_models` (false), `offset` | the page as text: `Page: <url>`, a `Vehicle:` line saying how the page fits it, then the page; long pages in parts of about 24,000 characters |
+| `open_page` | `number`, `vehicle`, `step`, `phase` (`remove` / `install`), `figure`, `open_in_browser` | the page link for the vehicle, at the step or figure, as text and a `resource_link`; with `open_in_browser`, also opens it in the browser on the computer running the service |
+| `get_picture` | `number` (or the figure link) | photos and drawings as an image; diagrams (SVG, DXF) and pictures over 1.5 MB as a link |
 
-A tool that fails (unknown document, missing argument) returns a normal result with
-`isError: true` and a sentence the model can act on ("No document XX. Use search to find the
-right number."). Unknown tool names are protocol errors.
+`search` with a document number as the query returns that document. `search` without
+`all_models` looks only at the vehicle's documents; when nothing matches there but other models'
+documents do, the answer says so. With `all_models`, each hit says how it fits the vehicle
+(`fit`).
+
+### Sizes
+
+Answers are kept small enough for a model's context: lists and search page with `limit` and
+`offset` and say where the next page starts; the contents come one level at a time unless
+`expand` is set; long documents come in parts, each ending with the offset to ask for next.
+Results are compact JSON (as text, and as `structuredContent`), or plain text for pages.
+
+### Errors
+
+A tool that fails returns a normal result with `isError: true` and a sentence the model can act
+on, never a stack trace:
+
+- unknown vehicle: "No vehicle 999.999 in this store. Use find_vehicle to look it up ...";
+- unknown document: the nearest existing numbers with their titles, and "Use search ...";
+- unknown kind: the kinds the vehicle has, with their names;
+- a step or figure the page doesn't have: the places it can open at ("remove step 1; install step
+  1; figure 1").
+
+Unknown tool names are protocol errors (`-32602`) that list the tools.
 
 ## Rules for what agents get
 
 1. **The source's wording, unchanged.** `read_document` is the same content the person sees:
-   steps, notes, warnings, torques and tables in the maker's words. No summarising in the service.
-2. **Always citable.** Every answer carries the document number and its page URL. The server's
-   instructions tell the assistant to quote, cite the number and give the link.
-3. **Filtered to the car, unless asked.** As on the page: content for other models is left out;
-   `all_models: true` shows it. A document not listed for the car says so.
+   steps, notes, warnings, torques and tables in the maker's words, with its document numbers.
+   No summarising in the service.
+2. **Always citable.** Every hit, list entry and page carries the document number and its page
+   URL. The server's instructions tell the assistant to quote, cite the number and give the link.
+3. **Filtered to the vehicle, unless asked.** As on the page: documents and content for other
+   models are left out; `all_models: true` shows them, and each such page says it is not listed
+   for the vehicle.
 4. **Pull up, don't paraphrase, when the person needs to see it.** Figures, wiring diagrams and
    long procedures are for `open_page`; the assistant gives the link or opens it.
-5. **Information only.** No tool changes anything, on the car or in the source.
+5. **Information only.** No tool changes anything, on the vehicle or in the source.
+6. **Fast.** A tool call answers in well under a second on a store of every model (searching all
+   models for a very common word may take about half a second). Seconds are a bug.
 
-## Page anchors
+## Page links and anchors
 
-`open_page` and links use these anchors, which every source's pages must have:
+Links the interface hands out are `/documents/{id}.html?car={vehicle}`, so the page opens for that
+vehicle; opening one also makes it the browser's chosen vehicle, so links on the page stay with
+it. Links inside `read_document` text carry the same `?car=`.
 
 | Anchor | Points at |
 |---|---|
@@ -61,20 +98,23 @@ right number."). Unknown tool names are protocol errors.
 | `#remove-N`, `#install-N` | step N of the Remove list (numbered like `#step-N`) or the Install list (by position) on "Remove, install" pages |
 | `#figN` | figure N |
 
-Opening a page at an anchor opens any collapsed section holding it, scrolls to it and highlights it.
+Opening a page at an anchor opens any collapsed section holding it, scrolls to it and highlights
+it. `open_page` only hands out anchors the page has.
 
 ## Text format
 
 `/documents/{id}.txt` and `read_document` give Markdown-like text:
 
-- `Page: <url>` first, then the number and date, then `# Title`.
+- `Page: <url>` first (and, from `read_document`, `Vehicle: <name> <id> (engine ...): <fit>`),
+  then the number and date, then `# Title`.
+- The page's validity lines as `Engine | 113 in MODEL 203 ...` rows.
 - `## Heading` for sections, numbered lists for steps, `- ` for bullets.
 - Notes start `Note:`, warnings `DANGER:`, special tools `Special tool:`.
 - Tables as rows of `cell | cell`.
 - Figures as `[Figure N: label](url)`; links to other documents as `text (url)`.
 - Wiring diagrams as `[wiring diagram: open the page to see it]`.
 
-## Connecting an assistant
+## How to call this tool (WIS)
 
 **Desktop assistant on the same computer (stdio).** Add the service as an MCP server that runs:
 
@@ -89,7 +129,7 @@ For Claude Desktop that is an entry in `claude_desktop_config.json`:
   "mcpServers": {
     "workshop-manual": {
       "command": "C:\\path\\to\\wis-service.exe",
-      "args": ["--store", "C:\\Users\\<you>\\wis-data\\store", "--mcp"]
+      "args": ["--store", "C:\\Users\\<you>\\wis-data\\store-all", "--mcp", "--no-open"]
     }
   }
 }
@@ -99,15 +139,56 @@ The service also serves the pages while it runs, so the links it hands out open.
 is already serving on the port, it uses that one.
 
 **Assistant that connects over HTTP.** Point it at `http://127.0.0.1:<port>/mcp` while the service
-runs. Requests from web pages on other sites are refused (only local `Origin`s are accepted).
+runs (Streamable HTTP; one JSON-RPC message or batch per POST, answered as JSON; notifications get
+202). Requests from web pages on other sites are refused (only local `Origin`s are accepted).
+
+**A typical session.**
+
+1. `find_vehicle {query: "WDB2030761A123456"}` gives `203.076`, C 55 AMG.
+2. `search {query: "camshaft Hall sensor", vehicle: "203.076"}` gives AR15.10-P-2000A first.
+3. `read_document {number: "AR15.10-P-2000A", vehicle: "203.076"}`: the steps, the O-ring note
+   and the 8 Nm torque, in WIS's words, with the page link.
+4. `open_page {number: "AR15.10-P-2000A", vehicle: "203.076", step: 1, phase: "install"}` gives
+   `.../documents/AR15.10-P-2000A.html?car=203.076#install-1` to hand to the person.
+
+Browsing instead of searching: `list_sections` (main sections), `list_sections {section: "15"}`,
+then `list_documents {section: "15.10", kind: "AR"}`.
 
 **Phone or web chat.** The service listens only on the computer it runs on. Reaching it from a
 phone or a web chatbot needs a secure tunnel or hosting, which is a separate decision (access
-control, and keeping the maker's content off public hosts).
+control, and keeping the maker's content off public hosts). Not done.
 
-## For a new source
+## Source-specific extras
 
-Reuse the WIS service's `mcp.rs` and `text.rs`: they work on the contract's words, not WIS's.
-Give the source's pages the anchors above, keep the seven tools and their arguments, and change
-only the server name, title and instructions text. Then check: every document reads as text with
-no HTML left in it, and `open_page` lands on a step and a figure.
+A source can offer more than documents. Such tools are added beside the eight, named for what they
+give, take `vehicle` like the others, and are offered only when the store holds that data;
+`get_vehicle` lists them under `extras`, so an assistant can check before calling. Planned for WIS
+(another thread is building the store tables; nothing is offered yet):
+
+| Tool (planned) | Gives |
+|---|---|
+| `list_labour_times` | ASRA labour operations for the vehicle: operation number, text and time units as ASRA has them |
+| `get_damage_codes` | ASRA damage codes and the picture positions they mark |
+
+The same rules hold: the source's wording and numbers unchanged, citable, filtered to the vehicle.
+
+## Building another tool on the same structure
+
+For a new source (another maker, or another kind of information):
+
+1. **Keep the words.** vehicle, section, kind, document, picture, as in `service-contract.md`;
+   the source's own terms go in as aliases and in the tool descriptions, never as tool names.
+2. **Keep the eight tools, their names, arguments and answer shapes.** Change only the server
+   name, title and instructions text (which name the source and, for a store of many vehicles,
+   say to call `find_vehicle` first). The WIS service's `mcp.rs` works on the contract's words;
+   it calls the service's own functions for finding vehicles, the vehicle's document set, search,
+   contents and pages.
+3. **Give the pages the anchors above** and serve `/documents/{id}.txt` with the text format above
+   (the WIS service's `text.rs` turns any page in the design kit's markup into it).
+4. **Make the vehicle filter cheap.** Work a vehicle's document set out once and keep it;
+   search, lists and contents then filter on it. Rank search within the vehicle's documents, not
+   all documents then filter (on a store of every model the best 100 overall often hold none for
+   the vehicle).
+5. **Check on the biggest store**, with a real MCP session over HTTP and over stdio: initialize,
+   tools/list, every tool, and the errors above; every call under a second; every document
+   reads as text with no HTML left; `open_page` lands on a step and a figure.
