@@ -12,6 +12,9 @@ marked *WIS alias* is accepted by the WIS service only.
 ## Basics
 
 - The service runs on the same machine, at `http://127.0.0.1:<port>/`. WIS uses port **8730**.
+  The WIS desktop window (`wis-desktop`) answers the same requests inside itself with no port;
+  it serves them on 127.0.0.1 only when started with `--serve [PORT]`. A Rust program can also
+  call them in-process through the `wis_service` library (`App::respond`).
 - Only `GET`, except `POST /mcp` for AI assistants (`agent-interface.md`). Paths ending in `.html`
   return a page in the Workshop manual look (design kit in this repo); `.txt` returns the page as
   plain text. Every other path returns JSON (UTF-8). `GET /openapi.json` describes all of this.

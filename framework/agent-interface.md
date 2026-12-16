@@ -164,12 +164,15 @@ For Claude Desktop that is an entry in `claude_desktop_config.json`:
 }
 ```
 
-The service also serves the pages while it runs, so the links it hands out open. If another copy
-is already serving on the port, it uses that one.
+While it runs this way, the program also serves the pages on `127.0.0.1:8730` (only on this
+computer), so the links it hands out open. If another copy is already serving on that port, the
+links point to that one. It works alongside the desktop window (`wis-desktop`), which opens no
+port of its own.
 
-**Assistant that connects over HTTP.** Point it at `http://127.0.0.1:<port>/mcp` while the service
-runs (Streamable HTTP; one JSON-RPC message or batch per POST, answered as JSON; notifications get
-202). Requests from web pages on other sites are refused (only local `Origin`s are accepted).
+**Assistant that connects over HTTP.** Point it at `http://127.0.0.1:<port>/mcp` while
+`wis-service` runs, or while the desktop window runs with `--serve [PORT]` (Streamable HTTP; one
+JSON-RPC message or batch per POST, answered as JSON; notifications get 202). Requests from web
+pages on other sites are refused (only local `Origin`s are accepted).
 
 **A typical session.**
 
@@ -184,6 +187,11 @@ runs (Streamable HTTP; one JSON-RPC message or batch per POST, answered as JSON;
 Browsing instead of searching: `list_sections` (main sections), `list_sections {section: "15"}`,
 then `list_documents {section: "15.10", kind: "AR"}`.
 
+**A Rust program, with no server at all.** Depend on the `wis-service` crate as a library
+(`wis_service`): `App::open(store, base)`, then `App::respond` for any page or JSON address, or the
+lookups directly (`find_models`, `search`, `doc`, `operations`, `diagram`), or `mcp::handle` for one
+JSON-RPC message. One `App` per thread. A scan tool such as SD2 could use it this way; none does yet.
+
 **Phone or web chat.** The service listens only on the computer it runs on. Reaching it from a
 phone or a web chatbot needs a secure tunnel or hosting, which is a separate decision (access
 control, and keeping the maker's content off public hosts). Not done.
@@ -191,16 +199,19 @@ control, and keeping the maker's content off public hosts). Not done.
 ## Source-specific extras
 
 A source can offer more than documents. Such tools are added beside the eight, named for what they
-give, take `vehicle` like the others, and are offered only when the store holds that data;
-`get_vehicle` lists them under `extras`, so an assistant can check before calling. Planned for WIS
-(another thread is building the store tables; nothing is offered yet):
+give, take `vehicle` like the others, and keep the source's wording and numbers unchanged,
+citable and filtered to the vehicle.
 
-| Tool (planned) | Gives |
-|---|---|
-| `list_labour_times` | ASRA labour operations for the vehicle: operation number, text and time units as ASRA has them |
-| `get_damage_codes` | ASRA damage codes and the picture positions they mark |
+WIS offers one so far:
 
-The same rules hold: the source's wording and numbers unchanged, citable, filtered to the vehicle.
+| Tool | Arguments | Gives |
+|---|---|---|
+| `labour_times` | `query` (operation number such as `42-1505`, or words such as `brake fluid`), `group` (ASRA group, `42`), `vehicle`, `limit` (50, max 500) | ASRA operations for the vehicle: group, number, WIS text, kind, time in WIS work units and in hours (1 WU = 5 minutes, from the WIS ASRA help; the regional flat-rate formulas are not applied) |
+
+It is always listed. On a store without the ASRA tables it finds nothing. `get_vehicle` has an
+`extras` field for listing such tools, but the WIS service leaves it empty for now.
+
+Damage codes are in the app (`/damage.html`) but have no tool yet.
 
 ## Building another tool on the same structure
 

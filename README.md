@@ -1,8 +1,8 @@
 # Workshop design and framework
 
 Shared by Chad's workshop tools: the SD2 diagnostic app (Rust + Slint) and the WIS data service
-(Rust + HTML), and meant for more makers and information sources later. Each tool includes this
-private repo (`tewarts/workshop-design`) as a git submodule, `design/` in `wis-service`.
+(Rust + HTML, in a browser or in its own window), and meant for more makers and information
+sources later. Each tool includes this private repo (`tewarts/workshop-design`) as a git submodule, `design/` in `wis-service`.
 
 It has two separate parts:
 

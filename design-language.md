@@ -47,7 +47,8 @@ so it still works for colour-blind users and on a black-and-white printout.
 | Component | Look |
 |---|---|
 | Primary button | Solid ink, white condensed text, 44 px high, 3-4 px corners. Hover `ink-hover`. |
-| Secondary button | White with ink outline. |
+| Secondary button | `white`, 1 px `ink` outline, `ink` text or symbol, `radius` corners, `target-min` high. Hover fill `paper`. Keyboard focus: a 2 px `ink` ring, 2 px out. When it can't be used: `hairline` outline and symbol, and it can't be pressed. |
+| Symbol button (WIS window's Back and Forward) | A secondary button `target-min` square, with a 20 px ink arrow and no text. It carries a name for screen readers, and its tooltip gives the keys ("Back (Alt+Left)"). Not printed. |
 | Red outlined button | Red outline and text, lock symbol. Only for something dangerous. Never the main button. |
 | Notice | White, ink outline, ink bar at the start (4 px information, 10 px problem). |
 | Danger notice | Red outline and a 6 px red top band, red "Danger" heading with the danger symbol. |
@@ -93,21 +94,65 @@ colours, type and general layout; the points below are the ones only SD2 has.
   ring. The counts of current and stored faults are shown in large numbers at the top of each bank.
 
 ## WIS data service (tool-specific)
-- **Car first.** The user picks a car (VIN, or model, engine and gearbox) or "Browse all models". The car sits in the
-  header with a "Change" button. Everything is filtered to that car.
+- **Car first.** The user picks a car or "Browse all models". One box finds a car by anything that names it: a VIN or
+  part of one, a model number (203.076, 203), an engine or gearbox code, a name or series name (C 55 AMG, C-Class,
+  Sprinter, W203), a fuel or a year. Best matches come first, and each hit says what matched. Words WIS itself does
+  not use come from our own alias list, kept apart from WIS text, and a hit found that way says "(our alias)".
+  The car sits in the header with a "Change car" button. Everything is filtered to that car.
+- **Header bar** (left to right): the car, "Change car", the tabs (Contents, Recent), the search box, and the
+  "Information only" badge. The tab you are on has a 3 px `ink` line under it. On a narrow screen the tabs and badge
+  hide and a Contents button opens the contents tree as a drawer.
 - **Applies to** is one line, "✓ Applies to your car", with the full validity behind "Show all models".
-  A page reached that does not fit the car shows a grey `row-note` banner "Not listed for your car" and is shown in full.
+  A page reached that does not fit the car shows a grey banner "Not listed for your car", with a 6 px `grey` bar at
+  the start, and is shown in full.
 - **Torque and test tables** show only the car's engine column, headed "Your engine 113.988"; other engines go behind
   an "Other engines" toggle. Repeated blocks of the same table are merged.
 - **References** (notes, special tools) are a compact "Before you start" list of reference rows; notes only for other
   models collapse under "N notes for other models". Danger notices stay full callouts.
 - **Wiring diagrams**: wires drawn in their real colours from the printed labels (`[wire]` tokens). The drawing keeps the
-  short code ("0.75 RD/WH"); hover or tap gives it in words ("0.75 mm², red with white stripe") plus, where known, what the
-  wire carries (power, ground, bus) and where it goes. Anything inferred says "inferred". A colour legend sits above the
-  diagram. White wires get a grey edge so they show on white.
-- **Figures**: shown with their legend underneath. Planned for later (not in the first build): hover a callout in the figure to reveal its legend label, found by text recognition at extraction time and marked best effort. No zoom or pan.
+  short code ("0.75 RD/WH"). White wires get a grey edge so they show on white. WIS's "TR" (transparent) has no token
+  yet and is drawn like white.
+  - **Colour legend** above the diagram, headed "Wire colours": a 28 × 6 px swatch, the code in bold and the colour in
+    words, for each colour the diagram uses. A line under it says how to read a label and to hover or tap a wire.
+  - **Wire card.** Hover or tap a wire or its label and a card follows the pointer: `ink` background, white text,
+    `radius` corners. It gives the colour in words ("0.75 mm², red with white stripe"), then, where found, "Goes to"
+    (part code, its name from the diagram's own WIS legend, and pin), "Through connector" (plug connectors the wire
+    passes through) and "Carries" (ground point, terminal 30, 15, 31 and so on, a fuse, a data bus). Small headings in
+    condensed type, pins and headings in `hairline`. Whenever it says where a wire goes or what it carries, it ends
+    "Inferred from the drawing. Check against the diagram." The colour alone needs no such line; it is printed.
+  - While a wire is shown, it is drawn thicker, its label turns blue, and the other wires fade. A click keeps the card
+    open; a click elsewhere or Escape closes it.
+  - The caption says how many labels were matched to a wire, and for how many wires the ends were inferred.
+    Older drawings (converted from DXF) have no wire labels, so they are shown uncoloured with no count.
+- **Figures**: shown with their legend underneath. No zoom or pan.
+  - **Callout labels.** Where the label positions in a picture are known, hovering the figure shows faint outlines on
+    its labels ("5", "5/1", "M33"). Hover, tap or tab to one and it lights in yellow with a small card above it:
+    `white`, 1 px `ink` outline, the label in mono and the legend row's text exactly as WIS wrote it. The matching
+    legend row lights up too, and so does a step's callout mark when only one figure on the page has that label.
+    It works the other way round as well.
+  - The positions are read from the pictures once, at extraction (`wis-extract --callouts`), by a narrow reader that
+    only looks for the labels that figure's own legend lists. Anything doubtful is left out. A label it did not find
+    simply has no hover, and a figure with none is shown as before.
+- **Clickable pictures** (damage-code sheets, ASRA selection drawings): invisible boxes over the drawing. Hover or
+  keyboard focus shows a 2 px `ink` outline and a light ink tint. Every box also has its target in a list or
+  heading on the same page, so the picture is never the only way.
+- **Labour times (ASRA)**: a "Labour times" entry in the contents leads to the ASRA groups and a search box, then a group page with WIS's notes, its
+  selection drawings ("Click a part on the drawing to jump to its operations") and a table per sub-group: operation,
+  text, WU and hours, numbers right-aligned in mono, firm `ink` rule under the column heads. An operation page puts the
+  time in a card ("34 WU = 2.83 hours") with "1 WU = 5 minutes (WIS ASRA help)" under it. WIS wording is unchanged.
+- **Desktop window** (`wis-desktop`): the same pages in a window titled "<number> <title> - WIS service". It adds
+  Back and Forward symbol buttons at the left of the header bar, and keeps the header bar at the top while the page
+  scrolls (the contents tree and a page's section list sit below it). Neither is in the browser version, which has
+  its own back button.
 
 ## Still open
 - App names and logos.
 - Dark mode: not planned (Chad chose the light look); it can be derived from the tokens later.
 - Printed layouts follow the page style directly.
+- Colours the WIS pages use that are not tokens yet: the highlight for a linked step, figure or lit callout (yellow
+  #E8C600 ring, the same as wire `YE`, on a #FFF6D6 tint), the blue of a shown wire's label (#0B5CAD), the tint of
+  the "Not listed for your car" banner (#E9ECEE, near `row-note`) and of the "Your engine" column (#EEF0EC).
+- Two card looks: the wire card is dark (`ink` background), the figure callout card is light (`white` with an `ink`
+  outline). Pick one.
+- Some WIS controls are under `target-min`: the "Change car" button in the header, the kind chips (36 px) and the
+  search boxes (36-38 px). The WIS pages' primary button has no `ink-hover` yet.
