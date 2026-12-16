@@ -1,8 +1,8 @@
 # Workshop design and framework
 
 Shared by Chad's workshop tools: the SD2 diagnostic app (Rust + Slint) and the WIS data service
-(Rust + HTML), and meant for more makers and information sources later. Each tool includes this
-private repo (`tewarts/workshop-design`) as a git submodule, `design/` in `wis-service`.
+(Rust + HTML, in a browser or in its own window), and meant for more makers and information
+sources later. Each tool includes this private repo (`tewarts/workshop-design`) as a git submodule, `design/` in `wis-service`.
 
 It has two separate parts:
 
@@ -36,7 +36,7 @@ WIS page CSS) stay in each tool, but take every colour, font and size from the g
 | Path | What it is |
 |---|---|
 | `framework/service-contract.md` | The calling contract v1: every request and answer, with WIS's own terms as aliases. |
-| `framework/agent-interface.md` | How AI assistants call any source: the MCP tools, page anchors, the text format, and how to connect an assistant. |
+| `framework/agent-interface.md` | How AI assistants call any source: the MCP tools, page anchors, the text format, how to connect an assistant, source-specific extras, and how to build another tool the same way. |
 | `framework/new-source-guide.md` | How to build a service for another maker or source: the parts, the rules, the steps. |
 
 ## Including it in a tool
