@@ -1,4 +1,4 @@
-# Workshop manual design language, v1.1.1 (shared)
+# Workshop manual design language, v1.1.2 (shared)
 
 One look for all of Chad's workshop tools: the SD2 diagnostic app and the WIS data service, and any tool that follows.
 This is v1 from SD2 (`docs/design-language-v1.md`, 2026-12-08, the "Workshop manual" look Chad picked), with the
@@ -33,6 +33,7 @@ so it still works for colour-blind users and on a black-and-white printout.
 - Numbers use fixed-width digits.
 - Sentence case everywhere. ALL CAPS source text (SD2 strings, WIS headers) is converted on import.
 - Sizes: page title 24, section heading 18-20, live value 20, body 15-16, captions 13-14.
+- SD2 display sizes: car name and large table values 22, screen title 28, fault count 56 (tokens `car-name`, `screen-title`, `fault-count`).
 
 ### Layout
 - **Header bar** (white, ink rule under it): what you are working on at the left (car, ECU), page tabs in the middle,
