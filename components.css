@@ -11,7 +11,7 @@
    warnings. The lead words come first in bold. */
 .notice{background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-left-width:var(--wm-notice-bar);padding:var(--wm-space-m) var(--wm-space-l);margin:var(--wm-space-m) 0;font:400 var(--wm-body)/1.5 var(--wm-font-sans)}
 .notice.problem,.notice.warn{border-left-width:var(--wm-notice-bar-strong)}
-.notice>b:first-child{font-weight:600;margin-right:var(--wm-space-xs)}
+.notice>b:first-child{font-weight:600}
 
 /* Toggle: a grey condensed label with a disclosure arrow, target-min high. */
 details.related>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--wm-space-s);min-height:var(--wm-target-min);font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey)}
@@ -39,7 +39,7 @@ section.wis-record dd a{color:var(--wm-ink)}
 
 /* Search helps: up to two lines above the hits. Lead words in grey condensed, then links. */
 p.helps{margin:var(--wm-space-xs) 0;font-size:var(--wm-caption);line-height:1.6;color:var(--wm-grey)}
-p.helps>b{font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey);margin-right:var(--wm-space-xs)}
+p.helps>b{font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey)}
 p.helps a{color:var(--wm-ink);text-decoration:underline;text-decoration-color:var(--wm-hairline);text-underline-offset:2px}
 p.helps a:hover{text-decoration-color:var(--wm-ink)}
 p.helps .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
