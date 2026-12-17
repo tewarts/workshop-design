@@ -75,6 +75,7 @@ def reference(t):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workshop manual design kit</title>
 <link rel="stylesheet" href="build/workshop-tokens.css">
+<link rel="stylesheet" href="components.css">
 <style>
 body{{margin:0;background:var(--wm-paper);color:var(--wm-ink);font:400 var(--wm-body)/1.5 var(--wm-font-sans);font-variant-numeric:tabular-nums}}
 .bar{{background:var(--wm-white);border-bottom:1px solid var(--wm-ink);display:flex;align-items:center;gap:24px;padding:0 24px;height:56px}}
@@ -92,10 +93,6 @@ ul.grid li{{display:flex;align-items:center;gap:10px}}
 .btn{{display:inline-flex;align-items:center;min-height:var(--wm-target-min);padding:0 18px;font:600 var(--wm-button) var(--wm-font-condensed);border:2px solid var(--wm-ink);border-radius:var(--wm-radius);background:var(--wm-white);color:var(--wm-ink);margin-right:10px}}
 .btn.primary{{background:var(--wm-ink);color:var(--wm-white)}}
 .btn.red{{border-color:var(--wm-red);color:var(--wm-red);gap:10px}}
-.notice{{display:flex;background:var(--wm-white);border:1px solid var(--wm-ink);margin:10px 0}}
-.notice::before{{content:'';width:var(--wm-notice-bar);background:var(--wm-ink)}}
-.notice.problem::before{{width:var(--wm-notice-bar-strong)}}
-.notice div{{padding:12px}}
 .danger{{background:var(--wm-white);border:1.5px solid var(--wm-red);border-top:6px solid var(--wm-red);padding:12px 16px;margin:10px 0}}
 .danger b{{color:var(--wm-red);font:600 15px var(--wm-font-condensed);display:flex;gap:10px;align-items:center}}
 .banner{{background:var(--wm-row-note);border:1px solid var(--wm-hairline);border-left:6px solid var(--wm-grey);padding:12px 16px}}
@@ -103,6 +100,9 @@ ul.ref{{list-style:none;padding:0;border-top:1px solid var(--wm-ink);background:
 ul.ref li{{display:grid;grid-template-columns:22px 1fr auto 170px;gap:10px;align-items:center;min-height:var(--wm-target-min);padding:4px 10px;border-bottom:1px solid var(--wm-hairline-light)}}
 ul.ref a{{color:var(--wm-ink);font-weight:600;text-decoration:none}}
 .type p{{margin:4px 0}}
+.pic{{position:relative;width:320px;height:120px;background:var(--wm-white);border:1px solid var(--wm-hairline)}}
+.pic span.pic-spot{{position:absolute;border-radius:2px}}
+.pic .spot-card{{position:absolute;display:block}}
 </style></head><body>
 <div class="bar"><b>Workshop manual design kit</b><span class="code">tokens v{t["version"]}</span><span class="badge">Information only</span></div>
 <main><h1>Workshop manual design kit</h1>
@@ -117,13 +117,26 @@ ul.ref a{{color:var(--wm-ink);font-weight:600;text-decoration:none}}
 <h2>Buttons</h2><p><span class="btn primary">Use this car</span><span class="btn">Browse all models</span>
 <span class="btn red"><img src="icons/lock.svg" alt="" height="20">Actions that change the car</span></p>
 <h2>Notices</h2>
-<div class="notice"><div>Information notice: ink outline, 4 px bar.</div></div>
-<div class="notice problem"><div><b>Problem</b> Problem notice: 10 px bar.</div></div>
+<div class="notice"><b>Information.</b> Information notice: ink outline, 4 px bar. WIS notes and the "Not from WIS." notice.</div>
+<div class="notice problem"><b>Problem.</b> Problem notice: 10 px bar. WIS warnings (<span class="code">notice warn</span>).</div>
 <div class="danger"><b><img src="icons/danger.svg" alt=""> Danger</b>Risk of explosion. Red only ever means danger.</div>
 <div class="banner"><b>Not listed for your car.</b> Neutral banner for a page that does not fit the picked car.</div>
 <h2>Reference rows</h2><ul class="ref">
 <li><img src="icons/info.svg" alt=""><a href="#">Notes on battery</a><span class="caption">Topical note</span><span class="code">AH54.10-P-0001-01A</span></li>
 <li><img src="icons/tool.svg" alt=""><a href="#">Battery tester <span class="code">000 588 02 19 00</span></a><span class="caption">Special tool</span><span class="code">WS54.00-N-3006B</span></li></ul>
+<h2>Record section (WIS)</h2>
+<section class="wis-record"><dl><dt>Last edited</dt><dd>2019-06-19</dd><dt>Change note</dt><dd>Figure changed</dd>
+<dt>Only with code</dt><dd><span class="code">494</span> USA version; <span class="code">P31</span></dd></dl>
+<details class="related" open><summary>Related documents (2)</summary><ul class="numbered">
+<li><a href="#"><span class="code">AR54.10-P-1129-01A</span> Removing and installing battery</a></li>
+<li><a href="#"><span class="code">AH54.10-P-0001-01A</span> Notes on battery</a></li></ul></details></section>
+<h2>Search helps (WIS)</h2>
+<p class="helps"><b>WIS also calls this:</b> <a href="#">MAF</a>, <a href="#">air mass meter</a></p>
+<p class="helps"><b>In WIS's keyword index:</b> <a href="#">Air mass sensor <span class="code">07.04</span></a></p>
+<h2>Spots on a picture</h2>
+<p class="caption">Hover or focus: 2 px ink outline and the ink tint. Tab reaches the picture once; arrow keys go from spot to spot; Enter or Space opens the card, Escape closes it.</p>
+<div class="pic"><span class="pic-spot" style="left:30px;top:20px;width:44px;height:22px"></span><span class="pic-spot open" style="left:170px;top:70px;width:44px;height:22px"></span>
+<div class="spot-card" style="left:150px;top:30px"><b>N10/1</b> Front SAM control unit</div></div>
 <h2>Symbols</h2><ul class="grid">{icons}</ul>
 <h2>Wire colours</h2><ul class="grid">{wires}</ul>
 </main></body></html>

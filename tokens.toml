@@ -4,7 +4,7 @@
 # It writes design/build/workshop-tokens.css and design/build/theme-tokens.slint.
 # Never edit the files in build/ by hand.
 
-version = "1.1.2"
+version = "1.1.3"
 
 # Each colour has one job. Names are kebab-case; the Slint output keeps them as-is,
 # the CSS output prefixes them with --wm-.
@@ -17,6 +17,7 @@ hairline = "#C9CFD4"        # thin section lines, outlines
 hairline-light = "#D5DADE"  # thin row lines
 row-note = "#E6E9EB"        # neutral tint: a row or banner that needs a look (never red)
 ink-hover = "#323A42"       # hover on a solid ink button
+ink-tint = "#1A1F241F"       # ink at 12 %: behind a hovered or focused spot on a picture
 red = "#B0102B"             # ONLY danger: SD2 actions that change the car and faults; WIS danger notices
 red-hover-tint = "#FBEFF1"  # hover on a red outlined button
 left-bank = "#C2560F"       # SD2: everything belonging to the left bank (address 14)
@@ -69,6 +70,8 @@ rule = 1                 # hairline rules
 rule-firm = 2            # firm rule under a heading or a table header
 notice-bar = 4           # left bar of an information notice
 notice-bar-strong = 10   # left bar of a warning/problem notice; WIS danger uses a 6 px red top band
+focus-ring = 2           # keyboard focus ring, and the outline of a hovered or focused spot on a picture
+focus-gap = 2            # space between a control and its focus ring
 
 [space]
 xs = 4

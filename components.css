@@ -1,0 +1,62 @@
+/* Workshop manual components for HTML tools (the WIS service, reference.html).
+   Hand-written, but every colour, font and size is a token from build/workshop-tokens.css,
+   so load that file first. The rules behind these are in design-language.md.
+   A tool includes this file as it is; it does not copy or restyle these classes. */
+
+/* Keyboard focus, on anything that can take it: a 2 px ink ring, 2 px out. */
+:where(a,button,summary,input,select,[tabindex]):focus-visible{outline:var(--wm-focus-ring) solid var(--wm-ink);outline-offset:var(--wm-focus-gap)}
+
+/* Notice: white, ink outline, ink bar at the start. 4 px information, 10 px problem.
+   WIS: "notice" for its notes and the "Not from WIS." catalogue notice, "notice warn" for its
+   warnings. The lead words come first in bold. */
+.notice{background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-left-width:var(--wm-notice-bar);padding:var(--wm-space-m) var(--wm-space-l);margin:var(--wm-space-m) 0;font:400 var(--wm-body)/1.5 var(--wm-font-sans)}
+.notice.problem,.notice.warn{border-left-width:var(--wm-notice-bar-strong)}
+.notice>b:first-child{font-weight:600;margin-right:var(--wm-space-xs)}
+
+/* Toggle: a grey condensed label with a disclosure arrow, target-min high. */
+details.related>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--wm-space-s);min-height:var(--wm-target-min);font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey)}
+details.related>summary::-webkit-details-marker{display:none}
+details.related>summary::before{content:'';flex:none;width:0;height:0;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.related[open]>summary::before{transform:rotate(90deg)}
+details.related>summary:hover{color:var(--wm-ink)}
+
+/* Number list: one row per entry, the number in mono at the start, then the title (or name).
+   When the row is a link, number and title are one link. */
+ul.numbered{list-style:none;margin:0 0 var(--wm-space-l);padding:0;border-top:var(--wm-rule) solid var(--wm-ink);background:var(--wm-white)}
+ul.numbered>li{border-bottom:var(--wm-rule) solid var(--wm-hairline-light)}
+ul.numbered>li>a,ul.numbered>li>.row{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);gap:var(--wm-space-m);align-items:baseline;min-height:var(--wm-target-min);padding:var(--wm-space-s) var(--wm-space-m);box-sizing:border-box;color:var(--wm-ink);text-decoration:none;font-size:var(--wm-body)}
+ul.numbered>li>a{font-weight:600}
+ul.numbered>li>a:hover{text-decoration:underline}
+ul.numbered .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-grey)}
+
+/* "From WIS's records": an h2, then label and value rows, then the related documents. */
+section.wis-record dl{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);margin:0 0 var(--wm-space-s);border-bottom:var(--wm-rule) solid var(--wm-hairline-light)}
+section.wis-record dt,section.wis-record dd{margin:0;padding:var(--wm-space-s) 0;border-top:var(--wm-rule) solid var(--wm-hairline-light)}
+section.wis-record dt{padding-right:var(--wm-space-l);font:600 var(--wm-caption)/1.6 var(--wm-font-condensed);color:var(--wm-grey)}
+section.wis-record dd{font-size:var(--wm-body)}
+section.wis-record dd .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
+section.wis-record dd a{color:var(--wm-ink)}
+
+/* Search helps: up to two lines above the hits. Lead words in grey condensed, then links. */
+p.helps{margin:var(--wm-space-xs) 0;font-size:var(--wm-caption);line-height:1.6;color:var(--wm-grey)}
+p.helps>b{font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey);margin-right:var(--wm-space-xs)}
+p.helps a{color:var(--wm-ink);text-decoration:underline;text-decoration-color:var(--wm-hairline);text-underline-offset:2px}
+p.helps a:hover{text-decoration-color:var(--wm-ink)}
+p.helps .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
+p.helps:last-of-type{margin-bottom:var(--wm-space-l)}
+
+/* Spot on a picture (clickable pictures, and hover helpers such as component codes on a drawing):
+   invisible until hovered or focused, then a 2 px ink outline and the ink tint. In an SVG the
+   tint is the fill; in HTML the background. "open" is the spot whose card is showing. */
+.pic-spot{cursor:help}
+a.pic-spot,.pic-spot[href]{cursor:pointer}
+.pic-spot:hover,.pic-spot:focus-visible,.pic-spot.open{outline:var(--wm-focus-ring) solid var(--wm-ink);outline-offset:0}
+.pic-spot:is(:hover,:focus-visible,.open):not(rect,a){background:var(--wm-ink-tint)}
+rect.pic-spot,a.pic-spot rect{fill:transparent;stroke:none;pointer-events:all}
+rect.pic-spot:is(:hover,:focus-visible,.open),a.pic-spot:is(:hover,:focus-visible,.open) rect{fill:var(--wm-ink-tint)}
+
+/* Spot card: the small card a spot shows on hover, focus, tap, Enter or Space. White, 1 px ink
+   outline; the code in mono, then the text exactly as the source wrote it. */
+.spot-card{position:fixed;z-index:10;display:none;max-width:360px;background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-radius:var(--wm-radius);padding:var(--wm-space-xs) var(--wm-space-s);font:400 var(--wm-caption)/1.4 var(--wm-font-sans);pointer-events:none}
+.spot-card b,.spot-card .code{font:600 var(--wm-caption) var(--wm-font-mono);margin-right:var(--wm-space-xs)}
+@media print{.spot-card{display:none!important}}
