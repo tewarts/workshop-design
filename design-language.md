@@ -133,6 +133,34 @@ colours, type and general layout; the points below are the ones only SD2 has.
   - The positions are read from the pictures once, at extraction (`wis-extract --callouts`), by a narrow reader that
     only looks for the labels that figure's own legend lists. Anything doubtful is left out. A label it did not find
     simply has no hover, and a figure with none is shown as before.
+- **Car by FIN.** A car chosen by its FIN shows it in the header after the model number
+  ("C 55 AMG · 203.076 · WDB…"); the tooltip says its documents are checked against its chassis number.
+- **WIS notices for the model** sit at the top of the contents and service-data pages: a notice block, "WIS
+  notice for this model." in bold, then WIS's text with its line breaks. WIS's warnings (high voltage and the
+  like) carry `notice warn`, its notes plain `notice`.
+- **From WIS's records** closes every document page that has any: an `h2`, then a definition list (Last edited,
+  Change note, Only with code, Not with code; option codes in mono with WIS's name after them), then "Related
+  documents (N)" as a toggle, open when there are 8 or fewer, each row the number in mono and the title as one link.
+- **Search helps**: up to two lines above the hits, "WIS also calls this:" (other words, each a new search) and
+  "In WIS's keyword index:" (keyword and its sub-group number in mono, linking to the sub-group).
+- **Service data** page: plain tables (engine oil capacity, service interval, first service) and a list of approved
+  oil sheets, each with a grey caption saying where the numbers come from. The car's engine row is marked
+  "(this car)". Numbers as WIS writes them.
+- **Pictogram icons.** Where the store has WIS's glyphs, WIS's own pictograms (remove, install, check, test
+  equipment, welding, vehicle outlines ...) are inline SVG, `currentColor`, sized to the text. They are decoration:
+  hidden from screen readers and from text, since the words beside them say the same. Without the glyphs they are
+  left out. Country codes are their letters in a small ink oval (condensed, 11 px), the document-type mark is ☞
+  and the letters, and the caution mark is WIS's glyph or a circled "!" in ink.
+- **Component codes on DXF drawings**: invisible boxes over each code WIS lists. Hover tints the box blue
+  (#0B5CAD at 18 %) and the browser's own tooltip gives "code: name". Boxes that lead to another sheet or document
+  are links: the same tint a little stronger, a thin #0B5CAD outline, and a pointer.
+- **Tool codes** with an entry in the archived catalogue are links in mono; the tooltip says "Archived GOTIS
+  catalogue: N products". Codes without one stay plain mono text.
+- **Archived catalogue pages** (`/tools.html`) open with a notice headed "Not from WIS." that says what the source
+  is, that it is archived and in German as written, and that prices are as they were then. Each product ends with
+  a grey caption giving the date the archive saved it. Nothing on them links outside the app.
+- **A drawing WIS does not have**: in place of a broken picture, a `missing` block (white, hairline outline,
+  6 px grey bar at the start) says why and offers the file; a list WIS stores instead is shown below it in mono.
 - **Clickable pictures** (damage-code sheets, ASRA selection drawings): invisible boxes over the drawing. Hover or
   keyboard focus shows a 2 px `ink` outline and a light ink tint. Every box also has its target in a list or
   heading on the same page, so the picture is never the only way.
@@ -154,5 +182,11 @@ colours, type and general layout; the points below are the ones only SD2 has.
   the "Not listed for your car" banner (#E9ECEE, near `row-note`) and of the "Your engine" column (#EEF0EC).
 - Two card looks: the wire card is dark (`ink` background), the figure callout card is light (`white` with an `ink`
   outline). Pick one.
+- WIS markup built ahead of its styles: the page stylesheet has no rules yet for `notice` / `notice warn` (WIS
+  notices, the "Not from WIS." catalogue notice), the "From WIS's records" section, the search-help lines or the
+  `plain` tables and lists of the service-data and catalogue pages, so they show in the browser's default look. A
+  WIS warning should use the problem notice (10 px bar), or the danger notice if it is about danger to people.
+- The DXF component spots break the clickable-picture rule: names show only in the browser tooltip and the links
+  only on the drawing, with no list on the page and no keyboard focus. Their blue (#0B5CAD) is not a token.
 - Some WIS controls are under `target-min`: the "Change car" button in the header, the kind chips (36 px) and the
   search boxes (36-38 px). The WIS pages' primary button has no `ink-hover` yet.

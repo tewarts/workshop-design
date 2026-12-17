@@ -60,6 +60,24 @@ marked *WIS alias* is accepted by the WIS service only.
 *WIS aliases:* `model=` for `vehicle=`, `group=` for `section=`, `info=` for `kind=`; `info=` also
 takes WIS's numeric info type code.
 
+*WIS additions (2026-12-17),* not part of the contract other sources must follow:
+
+- `vehicle=` / `car=` also take a FIN: on a store of every model the vehicle is then that one
+  vehicle, and its documents are also checked against the FIN's plant letter, chassis number and
+  maker code, as WIS does. A US-style VIN is turned into the model through WIS's VIN-to-FIN table.
+  `GET /about` adds `vehicle.fin` (or null) and `vehicle.listed_by_wis`.
+- `GET /vehicles/{id}` adds `wis_notices: [{text, warning}]` (WIS's notices for the model) and,
+  for a FIN WIS lists, `option_codes: [{code, name}]`.
+- `GET /documents/{id}` adds `wis_record: {last_edited, change_note, only_with_codes: [{code,
+  name}], not_with_codes, related: [{number, title}]}`.
+- `GET /service` gives the vehicle's service data: `{series, engine, engine_oil: [...],
+  service_interval: [...], first_service: [...], approved_oil_sheets: [...]}`;
+  `GET /service.html` is its page.
+- `GET /tools.html` lists the tool codes with an entry in the archived GOTIS catalogue;
+  `?code=` shows one code's products (German, as archived, labelled not from WIS).
+
+`/openapi.json` does not list these yet.
+
 `applies_to` empty means the source does not list the document for this vehicle: it is in the
 store only because a listed page links to it. Its page says "Not listed for your car".
 
