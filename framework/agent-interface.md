@@ -141,7 +141,13 @@ it. `open_page` only hands out anchors the page has.
 - Notes start `Note:`, warnings `DANGER:`, special tools `Special tool:`.
 - Tables as rows of `cell | cell`.
 - Figures as `[Figure N: label](url)`; links to other documents as `text (url)`.
-- Wiring diagrams as `[wiring diagram: open the page to see it]`.
+- Wiring diagrams as `[wiring diagram: open the page to see it]`; component names and links on
+  drawings are not in the text.
+- Pictogram icons are left out (the words beside them say the same); the caution mark reads
+  `Important:`.
+- WIS: the page ends with `## From WIS's records` when WIS has a record for it. Its rows
+  (Last edited, Change note, Only with code, Not with code) currently run together with their
+  values on one line; the related documents are a list.
 
 ## How to call this tool (WIS)
 
@@ -212,6 +218,22 @@ It is always listed. On a store without the ASRA tables it finds nothing. `get_v
 `extras` field for listing such tools, but the WIS service leaves it empty for now.
 
 Damage codes are in the app (`/damage.html`) but have no tool yet.
+
+**WIS data that has no tool yet** (as of 2026-12-17; details in the WIS repo,
+`docs/design/wis-extras.md`). An agent reaches some of it through `read_document` and the rest
+only over HTTP:
+
+| Data | Through MCP | Over HTTP |
+|---|---|---|
+| A document's record: last edited, change note, option (SA) codes it is limited to or excluded from, related documents | at the end of `read_document` text, under `## From WIS's records` | `GET /documents/{id}` field `wis_record: {last_edited, change_note, only_with_codes: [{code, name}], not_with_codes, related: [{number, title}]}` |
+| Special-tool codes with an entry in the archived GOTIS catalogue (German, not from WIS) | as links to `/tools.html?code=` in `read_document` text | `/tools.html` (page only) |
+| WIS's notices for a model (warnings, notes on the documentation) | none | `GET /vehicles/{id}`: `wis_notices: [{text, warning}]` |
+| Service data: engine oil capacity, service interval, first service, approved-oil sheets | none | `GET /service?car=` |
+| One vehicle's option codes (the few WIS lists) | none | `GET /vehicles/{FIN}`: `option_codes: [{code, name}]` |
+| FIN chassis-number check; US VIN to model | none: `vehicle` takes a FIN's model and drops the rest; a US VIN is not found | `car=` / `vehicle=` on any address |
+| WIS synonyms and keyword index | none | search page only |
+
+Option codes are shown, never used to narrow a vehicle's documents.
 
 ## Building another tool on the same structure
 
