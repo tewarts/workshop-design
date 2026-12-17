@@ -205,9 +205,18 @@ colours, type and general layout; the points below are the ones only SD2 has.
   Back and Forward symbol buttons at the left of the header bar, and keeps the header bar at the top while the page
   scrolls (the contents tree and a page's section list sit below it). Neither is in the browser version, which has
   its own back button.
+  - **Store menu** at the right end of the header bar, after "Information only": a secondary button with a small
+    cylinder symbol, the open store's folder name ("store-all") and a down arrow; its tooltip gives the full path.
+    Below 900 px wide only the symbol and the arrow show. Not printed. Pressing it (or Enter, Space or Down arrow)
+    opens a `white` menu under it with an `ink` outline: a grey "Stores" label, the open store in semibold with a
+    check mark, then the other stores used lately, latest first (folder name, the full path under it in grey; the
+    folder above is added where two names match), a line, and "Open store..." with "Ctrl+O" at the right. Up and
+    Down move, Home and End jump, Escape closes it and returns to the button; a click elsewhere or Tab closes it.
 
 ## Still open
-- App names and logos.
+- App names and logos. The desktop window has an icon, drawn in code (`crates/wis-desktop/src/icon.rs`): a manual page
+  (`ink` outline and header band, `grey` text lines on `paper`) with an `ink` open-ended wrench across its lower right
+  corner, no Mercedes marks. Not yet a kit asset; the other tools and a logo are still open.
 - Dark mode: not planned (Chad chose the light look); it can be derived from the tokens later.
 - Printed layouts follow the page style directly.
 - Colours the WIS pages use that are not tokens yet: the highlight for a linked step, figure or lit callout (yellow
