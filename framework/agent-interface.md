@@ -27,7 +27,9 @@ work. An unknown version gets error `-32022` with the list of supported ones.
 A store may hold one vehicle or every model a maker has. Nothing is remembered between calls:
 every tool that depends on the vehicle takes `vehicle`: the id from `find_vehicle`, a VIN, or any
 text that names one vehicle clearly ("C 55 AMG T"); text that fits several gets an error listing
-them. Left out, the store's default vehicle is used, which `get_vehicle` names. So HTTP
+them. A source may read a full VIN as more than the model (WIS: a FIN also checks documents
+against its chassis number; a US VIN goes through WIS's VIN-to-FIN table), the same way its own
+pages do; page links then carry the whole vehicle key. Left out, the store's default vehicle is used, which `get_vehicle` names. So HTTP
 and stdio behave the same, several assistants can share one service, and a call can be retried.
 
 ## The tools
@@ -145,9 +147,9 @@ it. `open_page` only hands out anchors the page has.
   drawings are not in the text.
 - Pictogram icons are left out (the words beside them say the same); the caution mark reads
   `Important:`.
-- WIS: the page ends with `## From WIS's records` when WIS has a record for it. Its rows
-  (Last edited, Change note, Only with code, Not with code) currently run together with their
-  values on one line; the related documents are a list.
+- Label and value rows (`<dl>`) as `Label: value`, one per line.
+- WIS: the page ends with `## From WIS's records` when WIS has a record for it: `Last edited:`,
+  `Change note:`, `Only with code:`, `Not with code:`, then the related documents as a list.
 
 ## How to call this tool (WIS)
 
@@ -208,32 +210,34 @@ A source can offer more than documents. Such tools are added beside the eight, n
 give, take `vehicle` like the others, and keep the source's wording and numbers unchanged,
 citable and filtered to the vehicle.
 
-WIS offers one so far:
+WIS offers four:
 
 | Tool | Arguments | Gives |
 |---|---|---|
+| `service_data` | `vehicle` | WIS's ASSYST service data: `engine_oil` (capacity per engine of the series, `this_engine` marks the vehicle's), `service_interval`, `first_service`, `approved_oil_sheets` (with WIS document numbers and page links), and `wis_notices` |
 | `labour_times` | `query` (operation number such as `42-1505`, or words such as `brake fluid`), `group` (ASRA group, `42`), `vehicle`, `limit` (50, max 500) | ASRA operations for the vehicle: group, number, WIS text, kind, time in WIS work units and in hours (1 WU = 5 minutes, from the WIS ASRA help; the regional flat-rate formulas are not applied) |
+| `damage_codes` | `query` (fault location number or words), or `location` (book-number from a list), `limit` (50, max 300) | fault locations `{location, book, book_title, number, name}`; for one location its `fault_types`, `repair_types` and `warranty_types`, names as WIS gives them |
+| `tool_catalogue` | `code` (as WIS writes it, `E_15/54_02.0`; left out: the codes with entries) | products from archived copies of GOTIS, Daimler's old equipment catalogue: name, suppliers, type / article / price rows, headed parts, date saved. Not from WIS, German as saved; every answer says so (`source`, `notice`) and gives no archive links |
 
-It is always listed. On a store without the ASRA tables it finds nothing. `get_vehicle` has an
-`extras` field for listing such tools, but the WIS service leaves it empty for now.
+They are always listed; on a store without the data they say so. `get_vehicle`'s `extras` lists
+those the store has data for: `[{tool, gives}]`.
 
-Damage codes are in the app (`/damage.html`) but have no tool yet.
+WIS adds to the core tools:
 
-**WIS data that has no tool yet** (as of 2026-12-17; details in the WIS repo,
-`docs/design/wis-extras.md`). An agent reaches some of it through `read_document` and the rest
-only over HTTP:
+- `get_vehicle`: `wis_notices: [{text, warning}]` (WIS's notices for the model, to quote), for a
+  FIN `vehicle.fin` and `vehicle.option_codes: [{code, name}]` (the option codes WIS lists for
+  that one vehicle; empty when it lists none), and `resolved` saying how a FIN or US VIN was read.
+- `find_vehicle`: a US VIN is turned into WIS's FIN prefix first (`vin_to_fin: [{vin,
+  fin_prefix, model, source, note}]`); it asks for the model number only when WIS's table has no
+  row for it. With a FIN in the query, `note_fin` says to pass the FIN itself as `vehicle`.
+- `search`: `wis_helps: {synonyms, keyword_index: [{keyword, section, section_name}]}`, other
+  words WIS's synonym list uses and the sections its keyword index files the query under
+  (passenger cars); with no hits they follow the "no hits" text as sentences.
+- `read_document`: the record at the end, as above.
 
-| Data | Through MCP | Over HTTP |
-|---|---|---|
-| A document's record: last edited, change note, option (SA) codes it is limited to or excluded from, related documents | at the end of `read_document` text, under `## From WIS's records` | `GET /documents/{id}` field `wis_record: {last_edited, change_note, only_with_codes: [{code, name}], not_with_codes, related: [{number, title}]}` |
-| Special-tool codes with an entry in the archived GOTIS catalogue (German, not from WIS) | as links to `/tools.html?code=` in `read_document` text | `/tools.html` (page only) |
-| WIS's notices for a model (warnings, notes on the documentation) | none | `GET /vehicles/{id}`: `wis_notices: [{text, warning}]` |
-| Service data: engine oil capacity, service interval, first service, approved-oil sheets | none | `GET /service?car=` |
-| One vehicle's option codes (the few WIS lists) | none | `GET /vehicles/{FIN}`: `option_codes: [{code, name}]` |
-| FIN chassis-number check; US VIN to model | none: `vehicle` takes a FIN's model and drops the rest; a US VIN is not found | `car=` / `vehicle=` on any address |
-| WIS synonyms and keyword index | none | search page only |
-
-Option codes are shown, never used to narrow a vehicle's documents.
+Option codes are shown, never used to narrow a vehicle's documents. DXF component names and
+links on drawings are not text and stay on the page. Details in the WIS repo,
+`docs/design/wis-extras.md`.
 
 ## Building another tool on the same structure
 
