@@ -22,6 +22,7 @@ It has two separate parts:
 | `fonts/` | IBM Plex Sans, Sans Condensed and Mono, with `OFL.txt` (SIL Open Font License 1.1). |
 | `icons/` | Danger, info, tool, confirmed, unconfirmed and lock symbols as SVG. |
 | `reference.html` | Generated. Every shared piece on one page; open it in a browser. |
+| `components.css` | Shared HTML components (focus ring, notice, toggle, number list, record rows, search helps, spots on a picture, spot card), every value a token. HTML tools include it as it is, after `build/workshop-tokens.css`. |
 | `HANDOFF-SD2.md` | Prompt for the SD2 engineer to adopt the kit. |
 
 ### Changing the look
@@ -30,7 +31,8 @@ It has two separate parts:
 3. Check `reference.html`, commit, and update the submodule pointer in each tool.
 
 Never edit `build/` or `reference.html` by hand. Tool-specific components (SD2's `Btn`, `Chip`, `Notice` in Slint;
-WIS page CSS) stay in each tool, but take every colour, font and size from the generated tokens.
+WIS page CSS) stay in each tool, but take every colour, font and size from the generated tokens. Components the
+rules name for more than one page (`components.css`) live here, so every HTML tool draws them the same way.
 
 ## Part 2: framework
 | Path | What it is |

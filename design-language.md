@@ -1,4 +1,4 @@
-# Workshop manual design language, v1.1.2 (shared)
+# Workshop manual design language, v1.1.3 (shared)
 
 One look for all of Chad's workshop tools: the SD2 diagnostic app and the WIS data service, and any tool that follows.
 This is v1 from SD2 (`docs/design-language-v1.md`, 2026-12-08, the "Workshop manual" look Chad picked), with the
@@ -21,6 +21,7 @@ Colour is used only when it means something.
 | `grey` | #56606A | Units, captions, secondary text (4.5:1 on paper) |
 | `hairline` / `hairline-light` | #C9CFD4 / #D5DADE | Thin section and row lines, outlines |
 | `row-note` | #E6E9EB | Neutral tint for a row or banner that needs a look. Never red. |
+| `ink-tint` | #1A1F24 at 12 % | Behind a spot on a picture while it is hovered, focused or showing its card. |
 | `red` | #B0102B | **Only danger.** In SD2: actions that change the car, and current or stored faults. In WIS: danger notices. Never decoration. |
 
 Any colour that carries meaning is always paired with a second cue (a word, a symbol, a solid versus dashed line),
@@ -42,18 +43,32 @@ so it still works for colour-blind users and on a black-and-white printout.
 - Figures have a numbered caption and a legend under them.
 - Minimum click or tap target 44 px (gloves, touchscreen laptops).
 - Firm 2 px ink rule under page titles and table headers; 1 px hairlines between rows.
+- **Keyboard focus** on anything that can take it: a 2 px `ink` ring, 2 px out (`focus-ring`, `focus-gap`).
 
 ### Shared components
+HTML tools take these from `components.css` as it is (after `build/workshop-tokens.css`); `reference.html` shows
+them. Slint tools draw the same looks with the same tokens.
+
+
 | Component | Look |
 |---|---|
 | Primary button | Solid ink, white condensed text, 44 px high, 3-4 px corners. Hover `ink-hover`. |
 | Secondary button | `white`, 1 px `ink` outline, `ink` text or symbol, `radius` corners, `target-min` high. Hover fill `paper`. Keyboard focus: a 2 px `ink` ring, 2 px out. When it can't be used: `hairline` outline and symbol, and it can't be pressed. |
 | Symbol button (WIS window's Back and Forward) | A secondary button `target-min` square, with a 20 px ink arrow and no text. It carries a name for screen readers, and its tooltip gives the keys ("Back (Alt+Left)"). Not printed. |
 | Red outlined button | Red outline and text, lock symbol. Only for something dangerous. Never the main button. |
-| Notice | White, ink outline, ink bar at the start (4 px information, 10 px problem). |
+| Notice (`notice`, `notice problem`) | `white`, 1 px `ink` outline, `ink` bar at the start: `notice-bar` (4 px) for information, `notice-bar-strong` (10 px) for a problem. Padding `space-m` `space-l`, body text; the lead words ("WIS notice for this model.") first, in bold. |
 | Danger notice | Red outline and a 6 px red top band, red "Danger" heading with the danger symbol. |
-| Toggle ("Show all models", "Other engines") | Grey condensed label with a disclosure arrow; hides detail that is rarely needed. |
+| Toggle ("Show all models", "Other engines", "Related documents (N)") | Grey condensed label (`caption`) with a disclosure arrow that turns when open, `target-min` high, `ink` on hover; hides detail that is rarely needed. |
 | Reference row | One line: symbol, title as a link, kind in grey, document number in mono at the right. |
+| Number list (`ul.numbered`) | `white`, firm `ink` rule above, `hairline-light` between rows, each row `target-min` high: the number in grey mono (`caption`) at the start, then the title or name. When the row is a link, number and title are one link, title in bold. |
+| Record rows (`dl`) | Label and value side by side: label in grey condensed (`caption`), value in body text, `hairline-light` rule above each row. Identifiers in the value (option codes) in mono `ink`. |
+| Spot on a picture (`pic-spot`) | Invisible box over a picture. Hover, keyboard focus or an open card: a 2 px `ink` outline (`focus-ring`) and the `ink-tint` behind it. Pointer cursor when it is a link, help cursor otherwise. |
+| Spot card (`spot-card`) | The small card a spot shows: `white`, 1 px `ink` outline, `radius` corners, `caption` text; the code in mono, then the source's text exactly as written. Not printed. |
+| Banner (`banner`; WIS `fit no`) | `row-note` tint, 1 px `hairline` outline, `banner-bar` (6 px) `grey` bar at the start, padding `space-m` `space-l`; the lead words first in bold. For a page that does not fit the car. Never red. |
+| Message line (`msg`) | One line about the list below it: `row-note` tint, no outline or bar, body text, the action as a bold `ink` link at the end. |
+| Count in a header button | After the button's label: regular weight, `grey`, fixed-width digits ("Option codes 3"). No count when it is 0. |
+| Code box (`input.code-box`) | A text box for codes: `target-min` high, `paper` inside a 1 px `hairline` outline, `radius` corners, body-size mono. Suggestions are the browser's own list (`datalist`) of the codes the source uses. Its label above in grey condensed, a grey caption under it for notes. |
+| Tick list (`ul.codes`) | One tick box per row, rows `target-min` high with `hairline-light` between them and a firm `ink` rule above: the tick box (`ink` when ticked), the code in mono, the source's name, a grey count at the end. Two columns on a wide page, one below 900 px. A filter box (`input.codes-filter`, `white`, `target-min` high) above it; the whole list sits in a toggle. |
 
 ### Symbols (`design/icons/`)
 | Symbol | File | Meaning |
@@ -122,6 +137,8 @@ colours, type and general layout; the points below are the ones only SD2 has.
     "Inferred from the drawing. Check against the diagram." The colour alone needs no such line; it is printed.
   - While a wire is shown, it is drawn thicker, its label turns blue, and the other wires fade. A click keeps the card
     open; a click elsewhere or Escape closes it.
+  - Each wire label is a spot on the picture (see **Hover helpers**): named by its printed code ("0.75 RD/WH"), and
+    focusing it shows the same card, placed under the label.
   - The caption says how many labels were matched to a wire, and for how many wires the ends were inferred.
     Older drawings (converted from DXF) have no wire labels, so they are shown uncoloured with no count.
 - **Figures**: shown with their legend underneath. No zoom or pan.
@@ -129,20 +146,38 @@ colours, type and general layout; the points below are the ones only SD2 has.
     its labels ("5", "5/1", "M33"). Hover, tap or tab to one and it lights in yellow with a small card above it:
     `white`, 1 px `ink` outline, the label in mono and the legend row's text exactly as WIS wrote it. The matching
     legend row lights up too, and so does a step's callout mark when only one figure on the page has that label.
-    It works the other way round as well.
+    It works the other way round as well. Each label is a spot on the picture (see **Hover helpers**), named by the
+    label and the legend row's text ("5/1 Air hose"); focus lights it and its legend row like hover, with the 2 px
+    `ink` focus ring around the yellow.
   - The positions are read from the pictures once, at extraction (`wis-extract --callouts`), by a narrow reader that
     only looks for the labels that figure's own legend lists. Anything doubtful is left out. A label it did not find
     simply has no hover, and a figure with none is shown as before.
 - **Car by FIN.** A car chosen by its FIN shows it in the header after the model number
   ("C 55 AMG · 203.076 · WDB…"); the tooltip says its documents are checked against its chassis number.
-- **WIS notices for the model** sit at the top of the contents and service-data pages: a notice block, "WIS
-  notice for this model." in bold, then WIS's text with its line breaks. WIS's warnings (high voltage and the
-  like) carry `notice warn`, its notes plain `notice`.
-- **From WIS's records** closes every document page that has any: an `h2`, then a definition list (Last edited,
-  Change note, Only with code, Not with code; option codes in mono with WIS's name after them), then "Related
-  documents (N)" as a toggle, open when there are 8 or fewer, each row the number in mono and the title as one link.
-- **Search helps**: up to two lines above the hits, "WIS also calls this:" (other words, each a new search) and
-  "In WIS's keyword index:" (keyword and its sub-group number in mono, linking to the sub-group).
+- **WIS notices for the model** sit at the top of the contents and service-data pages: a notice, "WIS notice for
+  this model." in bold, then WIS's text with its line breaks. WIS's notes are the information notice (`notice`,
+  4 px bar); its warnings (high voltage and the like) the problem notice (`notice warn`, 10 px bar). WIS does not
+  say which warnings are about danger to people, so none is promoted to a danger notice.
+- **From WIS's records** closes every document page that has any: an `h2`, then record rows (Last edited, Change
+  note, Only with code, Not with code, EinPAS group; option codes in mono `ink` with WIS's name after them, joined
+  by ";"), then "Related documents (N)" as a toggle, open when there are 8 or fewer, over a number list (each row
+  the number in mono and the title as one link). Class `wis-record`.
+- **Search helps**: up to three lines (`p.helps`) between the search box and the hits, `caption` size, grey: the
+  lead words in bold grey condensed ("WIS also calls this:", "In WIS's keyword index:", "EinPAS groups for this
+  word:"), then the entries as `ink` links with a `hairline` underline that turns `ink` on hover. Other words are
+  each a new search; a keyword links to its sub-group, with the sub-group number in mono after it.
+- **Option codes** (the car's equipment, WIS's SA codes): an "Option codes" button in the header bar after "Change car",
+  with the count of codes entered. Its page is a card: a code box ("Codes, separated by spaces or commas", suggestions
+  from the codes WIS ties to the car's documents), a grey caption with the codes WIS's records list for the car's FIN
+  where it has them, Save and Clear buttons, then a toggle "Codes WIS uses in this car's documents (N)" over a filter
+  box and a tick list (code, WIS's name, how many of the car's documents name it). With codes entered, documents WIS
+  lists only for other equipment are hidden:
+  - the contents page says so in a message line, "N documents hidden for other equipment (option codes ...)", with
+    "Show them" at the end;
+  - group and search pages end with a toggle "N hidden for other equipment" (the same toggle as the documents not
+    listed for the car) over the usual document rows;
+  - such a page opened anyway shows the banner "Hidden for your equipment." with the codes that rule it out, and is
+    shown in full.
 - **Service data** page: plain tables (engine oil capacity, service interval, first service) and a list of approved
   oil sheets, each with a grey caption saying where the numbers come from. The car's engine row is marked
   "(this car)". Numbers as WIS writes them.
@@ -151,9 +186,12 @@ colours, type and general layout; the points below are the ones only SD2 has.
   hidden from screen readers and from text, since the words beside them say the same. Without the glyphs they are
   left out. Country codes are their letters in a small ink oval (condensed, 11 px), the document-type mark is ☞
   and the letters, and the caution mark is WIS's glyph or a circled "!" in ink.
-- **Component codes on DXF drawings**: invisible boxes over each code WIS lists. Hover tints the box blue
-  (#0B5CAD at 18 %) and the browser's own tooltip gives "code: name". Boxes that lead to another sheet or document
-  are links: the same tint a little stronger, a thin #0B5CAD outline, and a pointer.
+- **Component codes on DXF drawings**: a spot on the picture over each code WIS lists (see **Hover helpers**), its
+  card giving the code in mono and WIS's name for it, its name for screen readers "code: name". Boxes that lead to
+  another sheet or document are links (pointer cursor); their card says where they lead ("Continues in <number>:
+  <title>", "<code>: see <number> <title>"), and Enter opens the target. Under the drawing, two toggles hold the
+  same in lists, so the drawing is never the only way: "Components on this drawing (N)" (code in mono, WIS's name)
+  and "Leads to (N)" (number list of the documents the boxes open), each open when it has 8 or fewer rows.
 - **Tool codes** with an entry in the archived catalogue are links in mono; the tooltip says "Archived GOTIS
   catalogue: N products". Codes without one stay plain mono text.
 - **Archived catalogue pages** (`/tools.html`) open with a notice headed "Not from WIS." that says what the source
@@ -162,8 +200,20 @@ colours, type and general layout; the points below are the ones only SD2 has.
 - **A drawing WIS does not have**: in place of a broken picture, a `missing` block (white, hairline outline,
   6 px grey bar at the start) says why and offers the file; a list WIS stores instead is shown below it in mono.
 - **Clickable pictures** (damage-code sheets, ASRA selection drawings): invisible boxes over the drawing. Hover or
-  keyboard focus shows a 2 px `ink` outline and a light ink tint. Every box also has its target in a list or
+  keyboard focus shows a 2 px `ink` outline and the `ink-tint` (a `pic-spot`). Every box also has its target in a list or
   heading on the same page, so the picture is never the only way.
+- **Hover helpers** (component codes on DXF drawings, wire labels, figure callout labels) follow the same rule with
+  the keyboard:
+  - Each spot has a name for screen readers made from the source's own text (the code and WIS's name for it, the
+    printed wire code, the callout label and its legend text). A picture holding spots is a group, not an image.
+  - Tab reaches a picture's spots once, at the last one used (the first, in reading order, at the start); the arrow
+    keys move to the next or previous spot, Home and End to the first and last; Tab moves on past the picture.
+    Reading order follows how the picture scrolls: left to right in 24 px columns, top to bottom within a column,
+    for wiring diagrams (they scroll sideways); top to bottom in 16 px rows, left to right within a row, for figures.
+  - Focus shows the 2 px `ink` focus ring and the same card as hover, placed under the spot (above it when there is
+    no room). Enter or Space keeps it open, as a click does; on a link Enter opens the link. Escape closes the card
+    and leaves the focus where it is. Moving the focus off the picture closes it.
+  - Without the page script every spot is its own Tab stop.
 - **Labour times (ASRA)**: a "Labour times" entry in the contents leads to the ASRA groups and a search box, then a group page with WIS's notes, its
   selection drawings ("Click a part on the drawing to jump to its operations") and a table per sub-group: operation,
   text, WU and hours, numbers right-aligned in mono, firm `ink` rule under the column heads. An operation page puts the
@@ -172,21 +222,26 @@ colours, type and general layout; the points below are the ones only SD2 has.
   Back and Forward symbol buttons at the left of the header bar, and keeps the header bar at the top while the page
   scrolls (the contents tree and a page's section list sit below it). Neither is in the browser version, which has
   its own back button.
+  - **Store menu** at the right end of the header bar, after "Information only": a secondary button with a small
+    cylinder symbol, the open store's folder name ("store-all") and a down arrow; its tooltip gives the full path.
+    Below 900 px wide only the symbol and the arrow show. Not printed. Pressing it (or Enter, Space or Down arrow)
+    opens a `white` menu under it with an `ink` outline: a grey "Stores" label, the open store in semibold with a
+    check mark, then the other stores used lately, latest first (folder name, the full path under it in grey; the
+    folder above is added where two names match), a line, and "Open store..." with "Ctrl+O" at the right. Up and
+    Down move, Home and End jump, Escape closes it and returns to the button; a click elsewhere or Tab closes it.
 
 ## Still open
-- App names and logos.
+- App names and logos. The desktop window has an icon, drawn in code (`crates/wis-desktop/src/icon.rs`): a manual page
+  (`ink` outline and header band, `grey` text lines on `paper`) with an `ink` open-ended wrench across its lower right
+  corner, no Mercedes marks. Not yet a kit asset; the other tools and a logo are still open.
 - Dark mode: not planned (Chad chose the light look); it can be derived from the tokens later.
 - Printed layouts follow the page style directly.
 - Colours the WIS pages use that are not tokens yet: the highlight for a linked step, figure or lit callout (yellow
-  #E8C600 ring, the same as wire `YE`, on a #FFF6D6 tint), the blue of a shown wire's label (#0B5CAD), the tint of
-  the "Not listed for your car" banner (#E9ECEE, near `row-note`) and of the "Your engine" column (#EEF0EC).
+  #E8C600 ring, the same as wire `YE`, on a #FFF6D6 tint), the blue of a shown wire's label (#0B5CAD)
+  and the tint of the "Your engine" column (#EEF0EC).
 - Two card looks: the wire card is dark (`ink` background), the figure callout card is light (`white` with an `ink`
-  outline). Pick one.
-- WIS markup built ahead of its styles: the page stylesheet has no rules yet for `notice` / `notice warn` (WIS
-  notices, the "Not from WIS." catalogue notice), the "From WIS's records" section, the search-help lines or the
-  `plain` tables and lists of the service-data and catalogue pages, so they show in the browser's default look. A
-  WIS warning should use the problem notice (10 px bar), or the danger notice if it is about danger to people.
-- The DXF component spots break the clickable-picture rule: names show only in the browser tooltip and the links
-  only on the drawing, with no list on the page and no keyboard focus. Their blue (#0B5CAD) is not a token.
+  outline; the `spot-card`, also used for component codes on DXF drawings). Pick one.
+- WIS markup built ahead of its styles: the page stylesheet has no rules yet for the `plain` tables and lists of the
+  service-data and catalogue pages, so they show in the browser's default look.
 - Some WIS controls are under `target-min`: the "Change car" button in the header, the kind chips (36 px) and the
   search boxes (36-38 px). The WIS pages' primary button has no `ink-hover` yet.

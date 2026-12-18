@@ -1,0 +1,95 @@
+/* Workshop manual components for HTML tools (the WIS service, reference.html).
+   Hand-written, but every colour, font and size is a token from build/workshop-tokens.css,
+   so load that file first. The rules behind these are in design-language.md.
+   A tool includes this file as it is; it does not copy or restyle these classes. */
+
+/* Keyboard focus, on anything that can take it: a 2 px ink ring, 2 px out. */
+:where(a,button,summary,input,select,[tabindex]):focus-visible{outline:var(--wm-focus-ring) solid var(--wm-ink);outline-offset:var(--wm-focus-gap)}
+
+/* Notice: white, ink outline, ink bar at the start. 4 px information, 10 px problem.
+   WIS: "notice" for its notes and the "Not from WIS." catalogue notice, "notice warn" for its
+   warnings. The lead words come first in bold. */
+.notice{background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-left-width:var(--wm-notice-bar);padding:var(--wm-space-m) var(--wm-space-l);margin:var(--wm-space-m) 0;font:400 var(--wm-body)/1.5 var(--wm-font-sans)}
+.notice.problem,.notice.warn{border-left-width:var(--wm-notice-bar-strong)}
+.notice>b:first-child{font-weight:600}
+
+/* Toggle: a grey condensed label with a disclosure arrow, target-min high. WIS: details.related,
+   and the folds of documents not listed for the car or hidden for other equipment. */
+details.related>summary,details.fold>summary,li.fold>details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--wm-space-s);min-height:var(--wm-target-min);font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey)}
+details.related>summary::-webkit-details-marker,details.fold>summary::-webkit-details-marker,li.fold>details>summary::-webkit-details-marker{display:none}
+details.related>summary::before,details.fold>summary::before,li.fold>details>summary::before{content:'';flex:none;width:0;height:0;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.related[open]>summary::before,details.fold[open]>summary::before,li.fold>details[open]>summary::before{transform:rotate(90deg)}
+details.related>summary:hover,details.fold>summary:hover,li.fold>details>summary:hover{color:var(--wm-ink)}
+
+/* Number list: one row per entry, the number in mono at the start, then the title (or name).
+   When the row is a link, number and title are one link. */
+ul.numbered{list-style:none;margin:0 0 var(--wm-space-l);padding:0;border-top:var(--wm-rule) solid var(--wm-ink);background:var(--wm-white)}
+ul.numbered>li{border-bottom:var(--wm-rule) solid var(--wm-hairline-light)}
+ul.numbered>li>a,ul.numbered>li>.row{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);gap:var(--wm-space-m);align-items:baseline;min-height:var(--wm-target-min);padding:var(--wm-space-s) var(--wm-space-m);box-sizing:border-box;color:var(--wm-ink);text-decoration:none;font-size:var(--wm-body)}
+ul.numbered>li>a{font-weight:600}
+ul.numbered>li>a:hover{text-decoration:underline}
+ul.numbered .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-grey)}
+
+/* "From WIS's records": an h2, then label and value rows, then the related documents. */
+section.wis-record dl{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);margin:0 0 var(--wm-space-s);border-bottom:var(--wm-rule) solid var(--wm-hairline-light)}
+section.wis-record dt,section.wis-record dd{margin:0;padding:var(--wm-space-s) 0;border-top:var(--wm-rule) solid var(--wm-hairline-light)}
+section.wis-record dt{padding-right:var(--wm-space-l);font:600 var(--wm-caption)/1.6 var(--wm-font-condensed);color:var(--wm-grey)}
+section.wis-record dd{font-size:var(--wm-body)}
+section.wis-record dd .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
+section.wis-record dd a{color:var(--wm-ink)}
+
+/* Search helps: up to two lines above the hits. Lead words in grey condensed, then links. */
+p.helps{margin:var(--wm-space-xs) 0;font-size:var(--wm-caption);line-height:1.6;color:var(--wm-grey)}
+p.helps>b{font:600 var(--wm-caption) var(--wm-font-condensed);color:var(--wm-grey)}
+p.helps a{color:var(--wm-ink);text-decoration:underline;text-decoration-color:var(--wm-hairline);text-underline-offset:2px}
+p.helps a:hover{text-decoration-color:var(--wm-ink)}
+p.helps .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
+p.helps:last-of-type{margin-bottom:var(--wm-space-l)}
+
+/* Spot on a picture (clickable pictures, and hover helpers such as component codes on a drawing):
+   invisible until hovered or focused, then a 2 px ink outline and the ink tint. In an SVG the
+   tint is the fill; in HTML the background. "open" is the spot whose card is showing. */
+.pic-spot{cursor:help}
+a.pic-spot,.pic-spot[href]{cursor:pointer}
+.pic-spot:hover,.pic-spot:focus-visible,.pic-spot.open{outline:var(--wm-focus-ring) solid var(--wm-ink);outline-offset:0}
+.pic-spot:is(:hover,:focus-visible,.open):not(rect,a){background:var(--wm-ink-tint)}
+rect.pic-spot,a.pic-spot rect{fill:transparent;stroke:none;pointer-events:all}
+rect.pic-spot:is(:hover,:focus-visible,.open),a.pic-spot:is(:hover,:focus-visible,.open) rect{fill:var(--wm-ink-tint)}
+
+/* Spot card: the small card a spot shows on hover, focus, tap, Enter or Space. White, 1 px ink
+   outline; the code in mono, then the text exactly as the source wrote it. */
+.spot-card{position:fixed;z-index:10;display:none;max-width:360px;background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-radius:var(--wm-radius);padding:var(--wm-space-xs) var(--wm-space-s);font:400 var(--wm-caption)/1.4 var(--wm-font-sans);pointer-events:none}
+.spot-card b,.spot-card .code{font:600 var(--wm-caption) var(--wm-font-mono);margin-right:var(--wm-space-xs)}
+@media print{.spot-card{display:none!important}}
+
+/* Banner: a page reached that does not fit the car ("Not listed for your car", "Hidden for your
+   equipment."). Neutral tint, grey bar at the start, the lead words first in bold. */
+.banner,.fit.no{display:block;background:var(--wm-row-note);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-hairline);border-left:var(--wm-banner-bar) solid var(--wm-grey);padding:var(--wm-space-m) var(--wm-space-l);margin:0 0 var(--wm-space-m)}
+.banner>b:first-child,.fit.no>b:first-child{font-weight:600}
+.banner a,.fit.no a{color:var(--wm-ink)}
+
+/* Message line: one line about the list below it ("12 documents hidden for other equipment ...
+   Show them"). Neutral tint, no bar; the action is a link at the end. */
+.msg{background:var(--wm-row-note);color:var(--wm-ink);padding:var(--wm-space-s) var(--wm-space-m);margin:var(--wm-space-m) 0;font-size:var(--wm-body)}
+.msg a{color:var(--wm-ink);font-weight:600}
+.msg .code{font:400 var(--wm-caption) var(--wm-font-mono)}
+
+/* Count in a header button ("Option codes 3"): regular weight, grey, fixed-width digits. */
+.bar .count,.bar .eq .n{font-weight:400;color:var(--wm-grey);margin-left:var(--wm-space-xs);font-variant-numeric:tabular-nums}
+
+/* Code box: where a person types codes (option codes). Mono, target-min high, paper inside a
+   hairline outline; suggestions come from the browser's own list (datalist). */
+input.code-box{display:block;width:100%;box-sizing:border-box;height:var(--wm-target-min);padding:0 var(--wm-space-m);border:var(--wm-rule) solid var(--wm-hairline);border-radius:var(--wm-radius);background:var(--wm-paper);color:var(--wm-ink);font:400 var(--wm-body) var(--wm-font-mono);letter-spacing:.04em}
+input.code-box::placeholder{color:var(--wm-grey)}
+
+/* Tick list: one tick box per row, target-min high, the code in mono, the source's name, a grey
+   count at the end. Two columns on a wide page, one below 900 px. A filter box above it. */
+ul.codes{list-style:none;margin:var(--wm-space-s) 0;padding:0;border-top:var(--wm-rule) solid var(--wm-ink);columns:2;column-gap:var(--wm-space-xl)}
+ul.codes>li{break-inside:avoid;border-bottom:var(--wm-rule) solid var(--wm-hairline-light)}
+ul.codes label{display:flex;gap:var(--wm-space-s);align-items:center;min-height:var(--wm-target-min);padding:var(--wm-space-xs) 0;margin:0;color:var(--wm-ink);font:400 var(--wm-body) var(--wm-font-sans);cursor:pointer}
+ul.codes input[type=checkbox]{flex:none;width:var(--wm-space-l);height:var(--wm-space-l);margin:0;accent-color:var(--wm-ink)}
+ul.codes .code{font:400 var(--wm-caption) var(--wm-font-mono);color:var(--wm-ink)}
+ul.codes .nm{flex:1}
+ul.codes .n{color:var(--wm-grey);font-size:var(--wm-caption);white-space:nowrap;font-variant-numeric:tabular-nums}
+input.codes-filter{display:block;width:100%;box-sizing:border-box;height:var(--wm-target-min);margin:var(--wm-space-xs) 0 var(--wm-space-s);padding:0 var(--wm-space-m);border:var(--wm-rule) solid var(--wm-hairline);border-radius:var(--wm-radius);background:var(--wm-white);color:var(--wm-ink);font:400 var(--wm-body) var(--wm-font-sans)}
+@media (max-width:900px){ul.codes{columns:1}}
