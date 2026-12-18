@@ -70,6 +70,7 @@ rule = 1                 # hairline rules
 rule-firm = 2            # firm rule under a heading or a table header
 notice-bar = 4           # left bar of an information notice
 notice-bar-strong = 10   # left bar of a warning/problem notice; WIS danger uses a 6 px red top band
+banner-bar = 6            # start bar of the neutral banner (not listed for the car, hidden for equipment)
 focus-ring = 2           # keyboard focus ring, and the outline of a hovered or focused spot on a picture
 focus-gap = 2            # space between a control and its focus ring
 

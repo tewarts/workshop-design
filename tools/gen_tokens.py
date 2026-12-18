@@ -95,7 +95,6 @@ ul.grid li{{display:flex;align-items:center;gap:10px}}
 .btn.red{{border-color:var(--wm-red);color:var(--wm-red);gap:10px}}
 .danger{{background:var(--wm-white);border:1.5px solid var(--wm-red);border-top:6px solid var(--wm-red);padding:12px 16px;margin:10px 0}}
 .danger b{{color:var(--wm-red);font:600 15px var(--wm-font-condensed);display:flex;gap:10px;align-items:center}}
-.banner{{background:var(--wm-row-note);border:1px solid var(--wm-hairline);border-left:6px solid var(--wm-grey);padding:12px 16px}}
 ul.ref{{list-style:none;padding:0;border-top:1px solid var(--wm-ink);background:var(--wm-white)}}
 ul.ref li{{display:grid;grid-template-columns:22px 1fr auto 170px;gap:10px;align-items:center;min-height:var(--wm-target-min);padding:4px 10px;border-bottom:1px solid var(--wm-hairline-light)}}
 ul.ref a{{color:var(--wm-ink);font-weight:600;text-decoration:none}}
@@ -133,6 +132,17 @@ ul.ref a{{color:var(--wm-ink);font-weight:600;text-decoration:none}}
 <h2>Search helps (WIS)</h2>
 <p class="helps"><b>WIS also calls this:</b> <a href="#">MAF</a>, <a href="#">air mass meter</a></p>
 <p class="helps"><b>In WIS's keyword index:</b> <a href="#">Air mass sensor <span class="code">07.04</span></a></p>
+<h2>Option codes (WIS)</h2>
+<div class="bar" style="height:auto;padding:8px 0;background:none;border:0"><span class="btn" style="min-height:0;padding:4px 10px;font-size:13px">Option codes<span class="count">3</span></span></div>
+<div class="msg">12 documents hidden for other equipment (option codes <span class="code">494</span>, <span class="code">P31</span>). <a href="#">Show them</a></div>
+<div class="banner"><b>Hidden for your equipment.</b> Neutral banner for a page the entered codes rule out.</div>
+<label class="caption" for="cb">Codes, separated by spaces or commas</label><input class="code-box" id="cb" value="494 P31 809">
+<p class="caption">Suggestions come from the codes the source uses for the car.</p>
+<details class="fold" open><summary>Codes used in this car's documents (3)</summary><input type="search" class="codes-filter" placeholder="Filter codes" aria-label="Filter codes">
+<ul class="codes"><li><label><input type="checkbox" checked> <span class="code">494</span> <span class="nm">USA version</span> <span class="n">12</span></label></li>
+<li><label><input type="checkbox"> <span class="code">P31</span> <span class="nm">Sample package</span> <span class="n">3</span></label></li>
+<li><label><input type="checkbox"> <span class="code">809</span> <span class="nm">Model year</span> <span class="n">1</span></label></li></ul></details>
+<details class="fold"><summary>4 hidden for other equipment</summary></details>
 <h2>Spots on a picture</h2>
 <p class="caption">Hover or focus: 2 px ink outline and the ink tint. Tab reaches the picture once; arrow keys go from spot to spot; Enter or Space opens the card, Escape closes it.</p>
 <div class="pic"><span class="pic-spot" style="left:30px;top:20px;width:44px;height:22px"></span><span class="pic-spot open" style="left:170px;top:70px;width:44px;height:22px"></span>

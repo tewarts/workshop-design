@@ -64,6 +64,11 @@ them. Slint tools draw the same looks with the same tokens.
 | Record rows (`dl`) | Label and value side by side: label in grey condensed (`caption`), value in body text, `hairline-light` rule above each row. Identifiers in the value (option codes) in mono `ink`. |
 | Spot on a picture (`pic-spot`) | Invisible box over a picture. Hover, keyboard focus or an open card: a 2 px `ink` outline (`focus-ring`) and the `ink-tint` behind it. Pointer cursor when it is a link, help cursor otherwise. |
 | Spot card (`spot-card`) | The small card a spot shows: `white`, 1 px `ink` outline, `radius` corners, `caption` text; the code in mono, then the source's text exactly as written. Not printed. |
+| Banner (`banner`; WIS `fit no`) | `row-note` tint, 1 px `hairline` outline, `banner-bar` (6 px) `grey` bar at the start, padding `space-m` `space-l`; the lead words first in bold. For a page that does not fit the car. Never red. |
+| Message line (`msg`) | One line about the list below it: `row-note` tint, no outline or bar, body text, the action as a bold `ink` link at the end. |
+| Count in a header button | After the button's label: regular weight, `grey`, fixed-width digits ("Option codes 3"). No count when it is 0. |
+| Code box (`input.code-box`) | A text box for codes: `target-min` high, `paper` inside a 1 px `hairline` outline, `radius` corners, body-size mono. Suggestions are the browser's own list (`datalist`) of the codes the source uses. Its label above in grey condensed, a grey caption under it for notes. |
+| Tick list (`ul.codes`) | One tick box per row, rows `target-min` high with `hairline-light` between them and a firm `ink` rule above: the tick box (`ink` when ticked), the code in mono, the source's name, a grey count at the end. Two columns on a wide page, one below 900 px. A filter box (`input.codes-filter`, `white`, `target-min` high) above it; the whole list sits in a toggle. |
 
 ### Symbols (`design/icons/`)
 | Symbol | File | Meaning |
@@ -161,6 +166,18 @@ colours, type and general layout; the points below are the ones only SD2 has.
   lead words in bold grey condensed ("WIS also calls this:", "In WIS's keyword index:", "EinPAS groups for this
   word:"), then the entries as `ink` links with a `hairline` underline that turns `ink` on hover. Other words are
   each a new search; a keyword links to its sub-group, with the sub-group number in mono after it.
+- **Option codes** (the car's equipment, WIS's SA codes): an "Option codes" button in the header bar after "Change car",
+  with the count of codes entered. Its page is a card: a code box ("Codes, separated by spaces or commas", suggestions
+  from the codes WIS ties to the car's documents), a grey caption with the codes WIS's records list for the car's FIN
+  where it has them, Save and Clear buttons, then a toggle "Codes WIS uses in this car's documents (N)" over a filter
+  box and a tick list (code, WIS's name, how many of the car's documents name it). With codes entered, documents WIS
+  lists only for other equipment are hidden:
+  - the contents page says so in a message line, "N documents hidden for other equipment (option codes ...)", with
+    "Show them" at the end;
+  - group and search pages end with a toggle "N hidden for other equipment" (the same toggle as the documents not
+    listed for the car) over the usual document rows;
+  - such a page opened anyway shows the banner "Hidden for your equipment." with the codes that rule it out, and is
+    shown in full.
 - **Service data** page: plain tables (engine oil capacity, service interval, first service) and a list of approved
   oil sheets, each with a grey caption saying where the numbers come from. The car's engine row is marked
   "(this car)". Numbers as WIS writes them.
@@ -220,8 +237,8 @@ colours, type and general layout; the points below are the ones only SD2 has.
 - Dark mode: not planned (Chad chose the light look); it can be derived from the tokens later.
 - Printed layouts follow the page style directly.
 - Colours the WIS pages use that are not tokens yet: the highlight for a linked step, figure or lit callout (yellow
-  #E8C600 ring, the same as wire `YE`, on a #FFF6D6 tint), the blue of a shown wire's label (#0B5CAD), the tint of
-  the "Not listed for your car" banner (#E9ECEE, near `row-note`) and of the "Your engine" column (#EEF0EC).
+  #E8C600 ring, the same as wire `YE`, on a #FFF6D6 tint), the blue of a shown wire's label (#0B5CAD)
+  and the tint of the "Your engine" column (#EEF0EC).
 - Two card looks: the wire card is dark (`ink` background), the figure callout card is light (`white` with an `ink`
   outline; the `spot-card`, also used for component codes on DXF drawings). Pick one.
 - WIS markup built ahead of its styles: the page stylesheet has no rules yet for the `plain` tables and lists of the
