@@ -4,7 +4,7 @@
 # It writes design/build/workshop-tokens.css and design/build/theme-tokens.slint.
 # Never edit the files in build/ by hand.
 
-version = "1.1.3"
+version = "1.1.4"
 
 # Each colour has one job. Names are kebab-case; the Slint output keeps them as-is,
 # the CSS output prefixes them with --wm-.
@@ -51,6 +51,9 @@ sans-semibold = "IBMPlexSans-SemiBold.ttf"
 condensed-regular = "IBMPlexSansCondensed-Regular.ttf"
 condensed-semibold = "IBMPlexSansCondensed-SemiBold.ttf"
 mono-regular = "IBMPlexMono-Regular.ttf"
+mono-semibold = "IBMPlexMono-SemiBold.ttf"     # codes in bold (spot cards, wire cards)
+mono-italic = "IBMPlexMono-Italic.ttf"
+sans-italic = "IBMPlexSans-Italic.ttf"         # WIS's own italics (sub-operations, emphasis)
 
 # Sizes in px.
 [size]
