@@ -93,3 +93,16 @@ ul.codes .nm{flex:1}
 ul.codes .n{color:var(--wm-grey);font-size:var(--wm-caption);white-space:nowrap;font-variant-numeric:tabular-nums}
 input.codes-filter{display:block;width:100%;box-sizing:border-box;height:var(--wm-target-min);margin:var(--wm-space-xs) 0 var(--wm-space-s);padding:0 var(--wm-space-m);border:var(--wm-rule) solid var(--wm-hairline);border-radius:var(--wm-radius);background:var(--wm-white);color:var(--wm-ink);font:400 var(--wm-body) var(--wm-font-sans)}
 @media (max-width:900px){ul.codes{columns:1}}
+/* Zoom bar: above a drawing too big or dense to read at page width (wiring diagrams). Symbol
+   buttons for zoom out and in (target-min square), "Fit width" and "100%" (the drawing's own
+   size) as secondary buttons, the current size in grey. White, 1 px ink outline, hover paper;
+   a button at its limit takes the hairline look and does nothing. Not printed. The drawing sits
+   in a box that scrolls both ways once zoomed in (zoom-box). */
+.zoom-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--wm-space-xs);margin:0 0 var(--wm-space-s);padding:var(--wm-space-xs) 0}
+.zoom-bar button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--wm-target-min);height:var(--wm-target-min);margin:0;padding:0 var(--wm-space-m);background:var(--wm-white);color:var(--wm-ink);border:var(--wm-rule) solid var(--wm-ink);border-radius:var(--wm-radius);font:600 var(--wm-button) var(--wm-font-condensed);cursor:pointer}
+.zoom-bar button.sym{width:var(--wm-target-min);padding:0;font:400 24px/1 var(--wm-font-sans)}
+.zoom-bar button:hover{background:var(--wm-paper)}
+.zoom-bar button[aria-disabled=true]{border-color:var(--wm-hairline);color:var(--wm-hairline);background:var(--wm-white);cursor:default}
+.zoom-bar .level{min-width:4.5em;padding:0 var(--wm-space-xs);text-align:center;font:400 var(--wm-caption) var(--wm-font-sans);color:var(--wm-grey);font-variant-numeric:tabular-nums}
+.zoom-box{overflow:auto;touch-action:pan-x pan-y}
+@media print{.zoom-bar{display:none}}

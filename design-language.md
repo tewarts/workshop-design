@@ -1,4 +1,4 @@
-# Workshop manual design language, v1.1.3 (shared)
+# Workshop manual design language, v1.1.4 (shared)
 
 One look for all of Chad's workshop tools: the SD2 diagnostic app and the WIS data service, and any tool that follows.
 This is v1 from SD2 (`docs/design-language-v1.md`, 2026-12-08, the "Workshop manual" look Chad picked), with the
@@ -31,6 +31,8 @@ so it still works for colour-blind users and on a black-and-white printout.
 - **IBM Plex Sans Condensed**: headings, column heads, buttons, big live numbers.
 - **IBM Plex Sans**: body text and names of values.
 - **IBM Plex Mono**: only machine identifiers: raw bytes, fault codes, document numbers, part numbers.
+- Real faces for every weight and slant the pages use (Sans regular, semibold and italic; Condensed regular and semibold;
+  Mono regular, semibold and italic), so browsers never draw a thickened or slanted copy of the regular face.
 - Numbers use fixed-width digits.
 - Sentence case everywhere. ALL CAPS source text (SD2 strings, WIS headers) is converted on import.
 - Sizes: page title 24, section heading 18-20, live value 20, body 15-16, captions 13-14.
@@ -69,6 +71,7 @@ them. Slint tools draw the same looks with the same tokens.
 | Count in a header button | After the button's label: regular weight, `grey`, fixed-width digits ("Option codes 3"). No count when it is 0. |
 | Code box (`input.code-box`) | A text box for codes: `target-min` high, `paper` inside a 1 px `hairline` outline, `radius` corners, body-size mono. Suggestions are the browser's own list (`datalist`) of the codes the source uses. Its label above in grey condensed, a grey caption under it for notes. |
 | Tick list (`ul.codes`) | One tick box per row, rows `target-min` high with `hairline-light` between them and a firm `ink` rule above: the tick box (`ink` when ticked), the code in mono, the source's name, a grey count at the end. Two columns on a wide page, one below 900 px. A filter box (`input.codes-filter`, `white`, `target-min` high) above it; the whole list sits in a toggle. |
+| Zoom bar (`zoom-bar`) | Above a drawing too big or dense to read at page width (wiring diagrams; not ordinary figures). Zoom out and zoom in as symbol buttons (`target-min` square, "−" and "+"), then "Fit width" (the whole width in view) and "100%" (the drawing's own size) as secondary buttons, and the current size in grey (`caption`, fixed-width digits). Buttons are `white` with a 1 px `ink` outline, hover `paper`, the usual focus ring; one at its limit takes the `hairline` look and does nothing. Ctrl and the mouse wheel, two fingers on a touch screen, and + and − with a spot focused zoom too. The drawing sits in a `zoom-box` that scrolls both ways; spots, cards and wire highlights work at every size. When it sticks to the top of the window over its drawing, `paper` behind it. Not printed. |
 
 ### Symbols (`design/icons/`)
 | Symbol | File | Meaning |
