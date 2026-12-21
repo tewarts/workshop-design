@@ -17,12 +17,16 @@ SLINT_ALIASES = {'change-red': 'red'}
 def css(t):
     f = t['font-files']
     out = [f'/* {HEADER} Version {t["version"]}. */']
-    faces = [('sans', 'sans-regular', 400), ('sans', 'sans-semibold', 600),
-             ('condensed', 'condensed-regular', 400), ('condensed', 'condensed-semibold', 600),
-             ('mono', 'mono-regular', 400)]
-    for fam, key, weight in faces:
+    # Real bold and italic faces, so browsers don't draw slanted or thickened copies of the
+    # regular face. Slint tools (below) load only the upright faces they use.
+    faces = [('sans', 'sans-regular', 400, 'normal'), ('sans', 'sans-semibold', 600, 'normal'),
+             ('sans', 'sans-italic', 400, 'italic'),
+             ('condensed', 'condensed-regular', 400, 'normal'), ('condensed', 'condensed-semibold', 600, 'normal'),
+             ('mono', 'mono-regular', 400, 'normal'), ('mono', 'mono-semibold', 600, 'normal'),
+             ('mono', 'mono-italic', 400, 'italic')]
+    for fam, key, weight, style in faces:
         out.append(f"@font-face{{font-family:'{t['font'][fam]}';src:url(../fonts/{f[key]});"
-                   f"font-weight:{weight};font-display:swap}}")
+                   f"font-weight:{weight};" + (f"font-style:{style};" if style != 'normal' else '') + "font-display:swap}")
     out.append(':root{')
     for k, v in t['colour'].items():
         out.append(f'  --wm-{k}:{v};')
