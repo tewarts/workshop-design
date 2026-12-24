@@ -116,10 +116,24 @@ colours, type and general layout; the points below are the ones only SD2 has.
   part of one, a model number (203.076, 203), an engine or gearbox code, a name or series name (C 55 AMG, C-Class,
   Sprinter, W203), a fuel or a year. Best matches come first, and each hit says what matched. Words WIS itself does
   not use come from our own alias list, kept apart from WIS text, and a hit found that way says "(our alias)".
-  The car sits in the header with a "Change car" button. Everything is filtered to that car.
-- **Header bar** (left to right): the car, "Change car", the tabs (Contents, Recent), the search box, and the
-  "Information only" badge. The tab you are on has a 3 px `ink` line under it. On a narrow screen the tabs and badge
-  hide and a Contents button opens the contents tree as a drawer.
+  The car sits in the header with a "Change car" button. Everything is filtered to that car. "Choose a car" holds
+  only that box (a full VIN chooses that vehicle), the matches, and one grey line: browse all models, or Tools for
+  the VIN decoder.
+- **Header bar** (left to right): the car, "Change car", the tabs (Contents, Tools, Recent), the search box (it takes
+  the room left over, up to 560 px), and the "Information only" badge. The tab you are on has a 3 px `ink` line
+  under it. On a narrow screen the tabs and badge hide and a Contents button opens the contents tree as a drawer,
+  headed by the same three tabs. Bookmarks sit at the top of Recent.
+- **Contents** shows only the manual's function groups, then one grey caption line pointing to Tools ("Labour
+  times, Service data, Damage codes and 9 more are under Tools.", made from the tools list).
+- **Tools page** (`/utilities.html`): every workshop tool beside the manual, in three short lists under condensed
+  `section-heading` headings: "For this car" (needs the chosen car), "Look up a code" (starts from a code or a
+  number), "From WIS" (WIS lists that are not documents). Each row is the `groups` list in one column: the module
+  code in mono, the page's name, one grey line of what it is for. A row shows only when the store has its data.
+  - **The rule: each new feature gets one row on the Tools page; nothing new in the header, drawer, Contents or
+    Choose a car.** The rows come from one list in code (`TOOLS` in `crates/wis-service/src/tools_hub.rs`).
+    Links in context are welcome (a tool code on a document opens the catalogue), as extra ways in, never the only
+    one. A new group, or any change to the header, Contents or Choose a car, is a layout change: show the owner a
+    sample screen first.
 - **Applies to** is one line, "✓ Applies to your car", with the full validity behind "Show all models".
   A page reached that does not fit the car shows a grey banner "Not listed for your car", with a 6 px `grey` bar at
   the start, and is shown in full.
@@ -169,8 +183,8 @@ colours, type and general layout; the points below are the ones only SD2 has.
   lead words in bold grey condensed ("WIS also calls this:", "In WIS's keyword index:", "EinPAS groups for this
   word:"), then the entries as `ink` links with a `hairline` underline that turns `ink` on hover. Other words are
   each a new search; a keyword links to its sub-group, with the sub-group number in mono after it.
-- **Option codes** (the car's equipment, WIS's SA codes): an "Option codes" button in the header bar after "Change car",
-  with the count of codes entered. Its page is a card: a code box ("Codes, separated by spaces or commas", suggestions
+- **Option codes** (the car's equipment, WIS's SA codes): in the status strip after engine and gearbox, "Option codes",
+  the count of codes entered in bold, and a small semibold `ink` "edit" link (also a row on the Tools page). Its page is a card: a code box ("Codes, separated by spaces or commas", suggestions
   from the codes WIS ties to the car's documents), a grey caption with the codes WIS's records list for the car's FIN
   where it has them, Save and Clear buttons, then a toggle "Codes WIS uses in this car's documents (N)" over a filter
   box and a tick list (code, WIS's name, how many of the car's documents name it). With codes entered, documents WIS
@@ -217,7 +231,7 @@ colours, type and general layout; the points below are the ones only SD2 has.
     no room). Enter or Space keeps it open, as a click does; on a link Enter opens the link. Escape closes the card
     and leaves the focus where it is. Moving the focus off the picture closes it.
   - Without the page script every spot is its own Tab stop.
-- **Labour times (ASRA)**: a "Labour times" entry in the contents leads to the ASRA groups and a search box, then a group page with WIS's notes, its
+- **Labour times (ASRA)**: a "Labour times" row on the Tools page leads to the ASRA groups and a search box, then a group page with WIS's notes, its
   selection drawings ("Click a part on the drawing to jump to its operations") and a table per sub-group: operation,
   text, WU and hours, numbers right-aligned in mono, firm `ink` rule under the column heads. An operation page puts the
   time in a card ("34 WU = 2.83 hours") with "1 WU = 5 minutes (WIS ASRA help)" under it. WIS wording is unchanged.
